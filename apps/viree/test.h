@@ -16,7 +16,7 @@
 extern int vi_port;
 static char T_cfg[40000], T_last[256];
 static const char *T_status = "{\"version\":\"v9.9.9\",\"game\":1,\"patches\":14,\"radio_on\":1,\"station\":\"ready\",\"songs\":3,\"radio\":\"playing 3/100 vol 83 mode always A ~ \\\"B\\\"\","
-    "\"weather_lock\":\"dark_overcast\",\"snow\":1,\"armour\":\"on 3 3\",\"drive\":\"on the way\",\"driving\":1,\"travel\":\"\"}";
+    "\"weather_lock\":\"dark_overcast\",\"snow\":1,\"armour\":\"on 3 3\",\"drive\":\"on the way\",\"driving\":1,\"money\":\"+$100000, cash now $100500\",\"travel\":\"\"}";
 static const char *T_extra = "{\"on\":1,\"drives\":1,\"speed\":120,\"target\":150,\"state\":\"drives\",\"game\":1,\"p\":{\"no_dark_edges\":[\"skip\",\"conflict\",\"sky_and_side_lighting_fix\"],\"first_person\":[\"restart\",\"\",\"\"]}}";
 static volatile int T_refuse, T_quit, T_ls;
 static pthread_mutex_t T_mx = PTHREAD_MUTEX_INITIALIZER;

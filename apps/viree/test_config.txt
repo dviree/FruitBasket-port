@@ -134,32 +134,6 @@ driving_times=0
 fast_reverse=0
 # when the back of the car slides out it is pushed back in: 0 = off, 1 = light, 2 = strong
 catch_slides=0
-# 1 = in a race you only steer: gas and brakes by themselves
-race_assist=0
-# 1 comfort, 2 sport, 3 racing, 4 aggressive racing
-race_assist_mode=3
-# km/h; 0 = no limit
-race_assist_max_speed=0
-# 1 = gas by itself
-race_assist_auto_throttle=1
-# 1 = brakes by itself
-race_assist_auto_brake=1
-# % of the mode's cornering
-race_assist_corner_grip=95
-# % earlier than the brakes would do
-race_assist_brake_margin=10
-# 1 = brakes for somebody you cannot get round any more
-race_assist_collision_avoidance=1
-# 1 = the speeds of the practised racing line, where there is one
-race_assist_racing_line=1
-# 1 = learns how each car brakes, holds and pulls
-race_assist_adaptive_learning=1
-# 1 = slower in the rain
-race_assist_rain_adjustment=1
-# 1 = your gas (R2) counts while you press it; your brake (L2) always does
-race_assist_manual_override=1
-# 1 = in a race engine x1.25, brakes x1.5, traction and stability control, unless yours are set higher
-race_advantage=0
 # 1 = Speed it up (Jason) uses nitrous on straights and to overtake
 partner_nitro=1
 

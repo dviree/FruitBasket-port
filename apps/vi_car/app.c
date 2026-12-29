@@ -1,4 +1,4 @@
-// VI Car: Auto Drive, the armour and the driving helps of VIREE VI.
+// VI Car: Auto Drive, the armour, money and the driving helps of VIREE VI.
 #include <stdio.h>
 #include <string.h>
 #include "../viree/viree.h"
@@ -11,6 +11,8 @@ const struct vi_row vi_rows[] = {
     {VI_DO, "Stop", "/api/car?c=stop", 0, 0, "You drive again", 0, 0},
     {VI_DO, "Fit Armour", "/api/car?c=armour", 0, 0, "Bulletproof glass, tyres and body", 0, 0},
     {VI_DO, "Remove Armour", "/api/car?c=unarmour", 0, 0, "", 0, 0},
+    {VI_DO, "Add $100,000 Cash", "/api/car?c=cash&n=100000", 0, 0, "The game puts it in itself, as often as you like", 0, 0},
+    {VI_DO, "Add $300,000 to Bank", "/api/car?c=bank&n=300000", 0, 0, "The bank holds $2,000,000 at most", 0, 0},
     {VI_CAR, "Driving Type", "autodrive_type", "AutoDrive 2.0|Speed it up (Jason)|AutoDrive V", "racing|partner|five", "Who drives in Auto Drive", "type", 0},
     {VI_CAR, "Semi Auto Drive", "semi_auto_drive", VI_OFFON, "Help it without turning it off: a second after you let go it drives on", "semi", 0},
     {VI_CAR, "Traffic Makes Way", "give_way", "Off|Auto Drive|Always", 0, "Not during missions", "way", 0},
@@ -46,6 +48,7 @@ void vi_now(char *out, size_t n, const char *st, const char *extra) {
 void vi_hint(int row, char *out, size_t n, const char *st, const char *extra) {
     char a[60];
     (void)extra;
+    if (strstr(vi_rows[row].key, "c=cash") || strstr(vi_rows[row].key, "c=bank")) { vi_json(st, "money", out, n); return; }
     if (!strstr(vi_rows[row].key, "armour")) { if (!strcmp(vi_rows[row].key, "/api/car?c=skip")) vi_json(st, "travel", out, n); return; }
     vi_json(st, "armour", a, sizeof a);
     if (a[0]) snprintf(out, n, "Now: %s", !strncmp(a, "on 3", 4) ? "armoured" : !strncmp(a, "on ", 3) ? "not all parts are on" : a);

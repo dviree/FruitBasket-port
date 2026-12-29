@@ -37,7 +37,7 @@ manifesticks=1
 heavy_thunder=1
 
 # --- Auto Drive (Kerosene), started on the web page ---
-# autodrive_type: racing (AutoDrive V) or partner (Speed it up, Jason)
+# autodrive_type: racing (AutoDrive 2.0), partner (Speed it up, Jason) or five (AutoDrive V)
 autodrive_type=racing
 # autodrive_speed: 30 to 200 km/h
 autodrive_speed=90

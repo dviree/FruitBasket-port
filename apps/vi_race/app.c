@@ -5,7 +5,7 @@
 const struct vi_row vi_rows[] = {
     {VI_DO, "Drive the Race", "/api/car?c=race", 0, 0, "On the grid or in the middle of the race", 0, 0},
     {VI_DO, "Stop", "/api/car?c=stop", 0, 0, "You drive again", 0, 0},
-    {VI_CAR, "Driving Type", "autodrive_type", "AutoDrive V|Speed it up (Jason)", "racing|partner", "Who drives the race for you", "type", 0},
+    {VI_CAR, "Driving Type", "autodrive_type", "AutoDrive 2.0|Speed it up (Jason)|AutoDrive V", "racing|partner|five", "Who drives the race for you", "type", 0},
     {VI_CAR, "Race Difficulty", "race_difficulty", "Very Easy|Easy|Medium|Normal|Hard", 0, "How fast your rivals are. Also in the middle of a race", "rival", 0},
     {VI_CAR, "Fair Races", "fair_races", VI_OFFON, "The game does not help your rivals catch up", "fair", 0},
     {VI_RACE, "Race Assist", "race_assist", VI_OFFON, "You only steer, gas and brakes are done for you. L2 lets go at once", 0, 0},

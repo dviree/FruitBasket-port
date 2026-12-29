@@ -11,7 +11,7 @@ const struct vi_row vi_rows[] = {
     {VI_DO, "Stop", "/api/car?c=stop", 0, 0, "You drive again", 0, 0},
     {VI_DO, "Fit Armour", "/api/car?c=armour", 0, 0, "Bulletproof glass, tyres and body", 0, 0},
     {VI_DO, "Remove Armour", "/api/car?c=unarmour", 0, 0, "", 0, 0},
-    {VI_CAR, "Driving Type", "autodrive_type", "AutoDrive V|Speed it up (Jason)", "racing|partner", "Who drives in Auto Drive", "type", 0},
+    {VI_CAR, "Driving Type", "autodrive_type", "AutoDrive 2.0|Speed it up (Jason)|AutoDrive V", "racing|partner|five", "Who drives in Auto Drive", "type", 0},
     {VI_CAR, "Semi Auto Drive", "semi_auto_drive", VI_OFFON, "Help it without turning it off: a second after you let go it drives on", "semi", 0},
     {VI_CAR, "Traffic Makes Way", "give_way", "Off|Auto Drive|Always", 0, "Not during missions", "way", 0},
     {VI_CAR, "Flee by Itself", "police_evasion", VI_OFFON, "With stars, Auto Drive flees first and then drives on", "flee", 0},
@@ -32,7 +32,7 @@ const struct vi_row vi_rows[] = {
     {VI_HELP, "Sturdy Car", "sturdy_vehicle", VI_OFFON, "Axles hold, wheels stay on, the engine does not wear", 0, 0},
     {VI_HELP, "Tyres Never Burst", "tyres_never_burst", VI_OFFON, "", 0, 0},
     {VI_HELP, "Seat Belt", "seatbelt", VI_OFFON, "You are never thrown out", 0, 0},
-    {VI_HELP, "Indicators", "auto_indicators", VI_OFFON, "AutoDrive V signals its turns", 0, 0},
+    {VI_HELP, "Indicators", "auto_indicators", VI_OFFON, "AutoDrive 2.0 and V signal their turns", 0, 0},
 };
 const int vi_nrows = sizeof vi_rows / sizeof *vi_rows;
 const char vi_extra[] = "";

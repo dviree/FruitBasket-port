@@ -12,7 +12,7 @@ bits 64
     push rdx
     push r8
     mov r8d, eax
-    mov rcx, strict qword 0x8073e6d0   ; CTL + 0x6d0 (ctl.inc CTL_VA): movabs
+    mov rcx, strict qword 0x807926d0   ; CTL + 0x6d0 (ctl.inc CTL_VA): movabs
     ; Publish held (low 16), rising edge count and sample number in one store.
     mov rdx, [rcx+8]
     mov eax, 1

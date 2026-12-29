@@ -124,7 +124,7 @@ rows show). They're made one at a time through the NT cave's allocation (AREQ 1,
 the NT cave didn't change. Their handle entries are kept at RENT with RID set: a phoned started later in the same game
 adopts them (their names are taken). Every app shares them; the app on screen has its rows in them.
 
-The writes go through the always-on hook, not the notify cave (it's full): the R cave (`r.asm`, at `0x805afc00`) runs
+The writes go through the always-on hook, not the notify cave (it's full): the R cave (`r.asm`, at `0x805efc00`) runs
 from the PP hook while RREQ is 1 and applies up to 16 entries `{object << 16 | field, int or text buffer}` from RDST
 (texts from 8 buffers of 0x80 at RTXT, the RawText builder, barrier and notice as for app values). An entry whose
 object isn't live is skipped and counted in RMISS; phoned sends it again. phoned never waits on it: it writes the next
@@ -169,7 +169,7 @@ destructor (vtable `+8`: `0x33a9e20` toast, `0x25c65a0` help) frees both strings
 jumps, `0x4e3d3a0`) build the same item and post it without any script object. The manager pointer holds the static
 object `0xb38e960`.
 
-The FS cave (`fs.asm`, at `0x805afa00`, called by the always-on hook while FREQ is 1) does those steps with the class
+The FS cave (`fs.asm`, at `0x805efa00`, called by the always-on hook while FREQ is 1) does those steps with the class
 0, the category `Toast_FeedCat_General` (`0x33104e7c`, toasts) and the duration phoned gives (5 s), and puts the post's
 answer in FRES. It allocates nothing unless the game's manager pointer equals FMGR (the one phoned checked) and the
 kind is 12 or 4 (FBAD counts those). An empty text leaves its field 0, as the game does for a missing one. The native
@@ -345,7 +345,7 @@ Moving the apps to it is their own later step. `tests/gametable_test.py` checks 
 
 ## Updating while the game runs
 
-Each hook site jumps to a fixed springboard entry (`sb.asm`, `spring.inc`, at `0x805ae000`, 4 × 0x40). The entry
+Each hook site jumps to a fixed springboard entry (`sb.asm`, `spring.inc`, at `0x805ee000`, 4 × 0x40). The entry
 counts the thread in (SBIN), runs the hook's code only while the host has it on (SBEN), and the code jumps back to the
 entry's tail, which counts the thread out and runs the site's displaced instructions. Springboards and sites are
 written once per game and never change after that. Everything behind them can be replaced while the game runs:
@@ -488,11 +488,10 @@ The actual pause reader and closing the phone without a navigation event still n
 
 ## CTL map
 
-The control block is at `0x8073e000`, 0x1080 bytes (`ctl.inc`), shared by the host, the caves and apps (`phoned/ctl`).
+The control block is at `0x80792000`, 0x1080 bytes (`ctl.inc`), shared by the host, the caves and apps (`phoned/ctl`).
 It's the free end of libSceNpCppWebApi.prx's data page: the module whose code end holds our code space (mapped at
-`0x801a0000`). Its writable segment is `+0x59c000`–`+0x59d860` and its 16 KB page ends at `+0x5a0000`, so
-`0x8073d860`–`0x80740000` is mapped and writable for the game (the same page as the module's own data) and outside
-anything the module has. phoned checks it before its first write: readable, writable in the game's VM map, zero or ours.
+`0x801ac000`). Its writable page is `0x80790000`–`0x80794000`, the module's own data at its start (not 0 up to `0x8079010d`
+on a console). phoned looks through the module's code (`data_free`) and stays out if anything it names is at the block. phoned checks it before its first write: readable, writable in the game's VM map, zero or ours.
 
 It's above 2 GB, so the caves reach it RIP-relative: `ctl.inc` writes `CTL` from the file's start (`$$`) and the caves
 use `DEFAULT REL`. An index register or an immediate can't be RIP-relative: nasm then quietly encodes a sign-extended
@@ -541,10 +540,10 @@ second. `fpage_tick` waits for VDONE (`applied()`), not for the write.
 A 0.2.0 host keeps 0x3d0–0x420 across a layout reset. An older host taking over in the same game session keeps only
 0x3d0–0x400 and zeroes PhoneExt's and PhoneExt2's GC root slots: going back to an older phoned needs a game restart.
 
-Caves: phoned's code is in the top 8 KB of the code space below (`spring.inc`): springboards `0x805ae000`, always-on
-springboard `0x805ae100`, NT `0x805ae200`, G `0x805aea00`, LOAD `0x805af100`, EV `0x805af500`, WK `0x805af600`, PP
-`0x805af700` (to `0x805af8c0`; up to `0x805afa00` is room to grow), FS `0x805afa00` (game toasts, to `0x805afc00`), R
-`0x805afc00` (list rows, to `0x805aff00`). R and FS are written and compared with the always-on hook that calls them. The host only writes a cave whose area is free or already
+Caves: phoned's code is in the top 8 KB of the code space below (`spring.inc`): springboards `0x805ee000`, always-on
+springboard `0x805ee100`, NT `0x805ee200`, G `0x805eea00`, LOAD `0x805ef100`, EV `0x805ef500`, WK `0x805ef600`, PP
+`0x805ef700` (to `0x805ef8c0`; up to `0x805efa00` is room to grow), FS `0x805efa00` (game toasts, to `0x805efc00`), R
+`0x805efc00` (list rows, to `0x805eff00`). R and FS are written and compared with the always-on hook that calls them. The host only writes a cave whose area is free or already
 holds our code, and only when that module is the known build. Before 0.2.0 phoned's code was in the eboot's code
 padding (`0x9369b00`–`0x936bbc0`; the eboot is mapped at `0x400000`, its padding is `0x93692dc`–`0x936c000`), which is
 also where VI-Patch, GTAVI Unlock FPS and frame generation put theirs (their lists use eboot-relative addresses:
@@ -555,8 +554,8 @@ Lucia swaps). A game hooked at the old addresses keeps its hooks until it restar
 
 Payloads that hook the game themselves don't pick places in that padding: they ask phoned (`fbcode.h`:
 `fb_code_alloc`, header-only, for any payload; `phone_code_alloc` in apps). Its pool is the free end of the game module
-mapped at `0x801a0000`: its code ends at `0x805ac04e` (phoned checks its last 16 bytes), its code mapping at
-`0x805b0000`, ~16 KB nobody uses. Apps get `0x805ac0c0`–`0x805ae000` (~8 KB); phoned's own code is above. It's in rel32 reach of eboot code above `0x5b0000` (`near`: phoned checks).
+mapped at `0x801ac000`: its code ends at `0x805ec8de` (phoned checks its last 16 bytes), its code mapping at
+`0x805f0000`, ~14 KB nobody uses. Apps get `0x805ec940`–`0x805ee000` (~6 KB); phoned's own code is above. It's in rel32 reach of eboot code above `0x5b0000` (`near`: phoned checks).
 
 - `PH_CODE` (tag, len, near) → `PH_CODEACK` (address, status); no registration, any process.
 - Blocks are 64-aligned with 64 bytes between them, and only where the game's bytes are 0 / CC. A new block holds ud2

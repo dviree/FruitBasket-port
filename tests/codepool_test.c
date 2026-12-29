@@ -11,17 +11,17 @@
 #include "proto.h"
 #define PDIR "tests/build"
 #define L(...) (printf(__VA_ARGS__), putchar('\n'))
-#define CTL 0x8073e000ull   /* ctl.inc CTL_VA */
+#define CTL 0x80792000ull   /* ctl.inc CTL_VA */
 #define HEAP 0x20000000ull
 static pid_t g_pid = 5; static uint64_t g_cr3 = 1;
 static double g_now = 1000; static double phone_now(void) { return g_now; }
-static uint8_t mem[0x805b0000 - 0x805ac000], ctl[0x1000], heap[0x10000], modhead[0x40], ro[0x100];   /* ro: 0xA5BDF80.. (a vtable) */
+static uint8_t mem[0x805f0000 - 0x805ec000], ctl[0x1000], heap[0x10000], modhead[0x40], ro[0x100];   /* ro: 0xA5BDF80.. (a vtable) */
 static int allz(const uint8_t *b, size_t n) { for (size_t i = 0; i < n; i++) if (b[i]) return 0; return 1; }
 static int g_nc_ok = 1, g_ncalls;
 static uint8_t *M(uint64_t a) {
-    if (a >= 0x805ac000 && a < 0x805b0000) return mem + (a - 0x805ac000);
+    if (a >= 0x805ec000 && a < 0x805f0000) return mem + (a - 0x805ec000);
     if (a >= CTL && a < CTL + 0x1000) return ctl + (a - CTL);
-    if (a >= 0x801a0000 && a < 0x801a0040) return modhead + (a - 0x801a0000);
+    if (a >= 0x801ac000 && a < 0x801ac040) return modhead + (a - 0x801ac000);
     if (a >= HEAP && a < HEAP + 0x10000) return heap + (a - HEAP);
     if (a >= 0xA5BDF80 && a < 0xA5BE080) return ro + (a - 0xA5BDF80);
     printf("bad address %#llx\n", (unsigned long long)a); exit(1);
@@ -60,10 +60,10 @@ static void put(const char *p, const char *t) { FILE *f = fopen(p, "w"); fputs(t
 #define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); return 1; } } while (0)
 int main(void) {
     remove("tests/build/code"); g_ncon = 1;
-    static const uint8_t sig[16] = {0x48,0x83,0x3d,0xc2,0xe0,0x18,0x00,0x00,0x75,0xac,0xeb,0xb6,0x31,0xdb,0xeb,0xe7};
+    static const uint8_t sig[16] = {0x48,0x83,0x3d,0xb2,0x18,0x1a,0x00,0x00,0x75,0xac,0xeb,0xb6,0x31,0xdb,0xeb,0xe7};
     uint64_t a = 0, b = 0, c = 0, d = 0;
     CHECK(cp_module() == -1 && cp_alloc("early", 64, 0, &d) == PH_CODE_NOPOOL);   /* not loaded yet: asked again, not latched */
-    static const uint8_t pro[4] = {0x55, 0x48, 0x89, 0xe5}; memcpy(M(0x801a0010), pro, 4); CHECK(cp_module() == -1);   /* its tail not in yet */
+    static const uint8_t pro[4] = {0x55, 0x48, 0x89, 0xe5}; memcpy(M(0x801ac010), pro, 4); CHECK(cp_module() == -1);   /* its tail not in yet */
     memcpy(M(CP_END - 16), sig, 16); CHECK(cp_module() == 1);
     remove("tests/build/hooks"); remove("tests/build/rodata"); remove("tests/build/gpumem");
     CHECK(cp_session() == 1 && g_cpses == 0);                          /* asked before phoned hooked the game: no SESSION yet */
@@ -83,7 +83,7 @@ int main(void) {
     CHECK(dp_get("ps.desc", 0x100, &z) == 0 && z == x);
     CHECK(*(uint32_t *)M(CTL + 0xe40) == 0);                           /* the NC block is free again */
     CHECK(dp_get("big", 0x10000, &z) == PH_CODE_FULL);
-    CHECK(cp_alloc("huge", 0x1000, 0, &d) == 0 && d + 0x1000 <= 0x805ae000);
+    CHECK(cp_alloc("huge", 0x1000, 0, &d) == 0 && d + 0x1000 <= 0x805ee000);
     CHECK(cp_alloc("huge2", 0x1000, 0, &d) == PH_CODE_FULL);   /* phoned's own 8 KB at the top: never handed out */
     /* writes: phoned writes an app's bytes into its block */
     static const uint8_t img1[8] = {0x48,0x31,0xc0,0xc3,0x90,0x90,0x90,0x90}, img2[8] = {0xb8,1,0,0,0,0xc3,0x90,0x90};
@@ -99,7 +99,7 @@ int main(void) {
     CHECK(cp_write("ps.guard", 0, img1, seen, 8, &d) == 0 && !memcmp(M(b), img1, 8));      /* with the old bytes: taken */
     /* read-only data: compare and write, one owner per range, the original back ends it */
     remove("tests/build/rodata");
-    uint64_t vt = 0xA5BDFE0 + 0x10, orig = 0x1234567, mine = 0x805ac0c0, other = 0x805ac100, v;
+    uint64_t vt = 0xA5BDFE0 + 0x10, orig = 0x1234567, mine = 0x805ec940, other = 0x805ec980, v;
     memcpy(M(vt), &orig, 8);
     CHECK(ro_write("ps.save", vt, (uint8_t *)&mine, (uint8_t *)&other, 8) == PH_CODE_BUSY && !memcmp(M(vt), &orig, 8));   /* old isn't there */
     CHECK(ro_write("ps.save", vt, (uint8_t *)&mine, (uint8_t *)&orig, 8) == 0 && !memcmp(M(vt), &mine, 8) && g_ron == 1);
@@ -129,7 +129,7 @@ int main(void) {
       for (int k = 0; k < 6; k++) {   /* even: this version's ledger, odd: 0.3.8's. 0 1 asked once hooked, 2 3 before (SESSION 0), 4 5 a takeover in the same game */
           int again = k >= 4; memcpy(mem, mem0, sizeof mem); memcpy(heap, heap0, sizeof heap);
           put(CODEF, k & 1 ? old : led); put(HKF, "pid 5\n1f482b0 1 x 55\n"); put(ROF, "pid 5\n"); put(GMF, "5 100000 0 0 0 0\n");
-          if (!again) memset(mem, 0, CP_HI - 0x805ac000), memcpy(M(CP_END - 16), sig, 16), memset(heap, 0x77, sizeof heap);
+          if (!again) memset(mem, 0, CP_HI - 0x805ec000), memcpy(M(CP_END - 16), sig, 16), memset(heap, 0x77, sizeof heap);
           w32(APPID, again || k < 2 ? HOST_ID : 0); w32(SESSION, again ? 0x1111 : k < 2 ? 0x2222 : 0);
           g_cppid = g_dppid = g_ropid = g_hkpid = -1; g_cpn = g_dpn = g_ron = g_hkn = 0; g_dpbase = 0; nq_game_gone(); g_ncon = 1; g_now += 5;
           int calls = g_ncalls;

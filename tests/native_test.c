@@ -24,7 +24,7 @@ static int g_quiet;
 static double phone_now(void) { struct timeval tv; gettimeofday(&tv, NULL); return tv.tv_sec + tv.tv_usec / 1e6; }
 
 /* ---- the fake game: its control block, and who may write the NC part of it ---- */
-#define CTL 0x8073e000ull
+#define CTL 0x80792000ull
 static uint8_t ctl[0x1000];
 static pid_t g_pid = 100; static uint64_t g_cr3 = 1;
 enum { H_PP = 4 }; static unsigned g_hmask = 1u << H_PP; static int g_nt = 1, g_sock = -1;

@@ -22,7 +22,7 @@ static void L(const char *fmt, ...) { if (g_quiet) return; va_list ap; va_start(
 #define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); fflush(stdout); _exit(1); } } while (0)
 
 /* ---- the fake game: control block (with the row block past CTL_N), a script heap of objects, handle table ---- */
-#define CTL 0x8073e000ull
+#define CTL 0x80792000ull
 #define HEAPB 0xf000100000ull
 #define HTAB  0xf000000000ull          /* handle entries, 8 bytes each */
 static uint8_t ctl[0x2000], heapm[0x10000], htab[0x1000];

@@ -14,7 +14,7 @@ bits 64
     mov rax, strict qword 0x5756510
     call rax                      ; the game's setter, as it was called
     movzx r8d, al                 ; 1: newly unlocked (the game's first-visit card)
-    mov rcx, strict qword 0x8073fb00   ; AP_CTL (CTL + 0x1b00, ctl.inc CTL_VA): movabs
+    mov rcx, strict qword 0x80793b00   ; AP_CTL (CTL + 0x1b00, ctl.inc CTL_VA): movabs
     cmp dword [rcx], 1            ; AP_ON
     jne .game
     rdtsc

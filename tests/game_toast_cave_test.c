@@ -12,9 +12,9 @@
 #include <unistd.h>
 
 #define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); fflush(stdout); _exit(1); } } while (0)
-#define CTL     0x8073e000ull
-#define NT_BODY 0x805ae200ull
-#define FS_BODY 0x805afa00ull
+#define CTL     0x80792000ull
+#define NT_BODY 0x805ee200ull
+#define FS_BODY 0x805efa00ull
 #define FREQ  (CTL + 0x1800)
 #define FKIND (CTL + 0x1804)
 #define FRES  (CTL + 0x1808)
@@ -84,7 +84,7 @@ static void run(void) {   // fsvc as the always-on hook calls it, checking it ke
         "mov $1, %%rdi\n mov $2, %%rsi\n mov $3, %%rdx\n mov $4, %%rcx\n mov $5, %%r8\n mov $6, %%r9\n"
         "mov $7, %%rax\n mov $8, %%rbx\n mov $9, %%r12\n mov $10, %%r13\n mov $11, %%r14\n"
         "mov %%rsp, %%rbp\n and $-16, %%rsp\n"
-        "mov $0x805afa00, %%r10\n call *%%r10\n"
+        "mov $0x805efa00, %%r10\n call *%%r10\n"
         "mov %%rbp, %%rsp\n"
         "mov %%rdi, 0(%%r15)\n mov %%rsi, 8(%%r15)\n mov %%rdx, 16(%%r15)\n mov %%rcx, 24(%%r15)\n mov %%r8, 32(%%r15)\n"
         "mov %%r9, 40(%%r15)\n mov %%rax, 48(%%r15)\n mov %%rbx, 56(%%r15)\n mov %%r12, 64(%%r15)\n mov %%r13, 72(%%r15)\n mov %%r14, 80(%%r15)\n"
@@ -95,7 +95,7 @@ static void run(void) {   // fsvc as the always-on hook calls it, checking it ke
 
 int main(int argc, char **argv) {
     if (argc != 3) { fprintf(stderr, "usage: %s nt.bin fs.bin\n", argv[0]); return 2; }
-    map(CTL, 0x2000); map(0x805ae000, 0x2000);
+    map(CTL, 0x2000); map(0x805ee000, 0x2000);
     map(0x1966000, 0x1000); map(0x3cb6000, 0x2000); map(0x23a3000, 0x1000); map(0xc683000, 0x1000);
     CHECK(load(argv[1], NT_BODY, 0x770) > 0x100);
     size_t fn = load(argv[2], FS_BODY, 0x200); CHECK(fn > 0x100 && fn <= 0x200);

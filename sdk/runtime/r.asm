@@ -8,7 +8,7 @@ DEFAULT REL                  ; [CTL+...] RIP-relative (ctl.inc); plain game addr
 ; the value) or a RawText (+0x10, +0x20: built from RTXT[value], as nt.asm rawset), stored with the GC's card mark for a
 ; new RawText and followed by the field's change notice. An entry whose object isn't live (or isn't of the models'
 ; class, ATYPE) is skipped and counted in RMISS: phoned sends it again. Keeps every register but r10 / r11 / flags.
-; The row block is past the CTL_N part of the control block (ctl.inc: the mapping is free to 0x80740000).
+; The row block is past the CTL_N part of the control block (ctl.inc: the mapping is free to 0x80794000).
 RREQ  equ CTL+0x1100         ; u32 1 = apply RDST (cave: 2 busy, 0 done)
 RDONE equ CTL+0x1104         ; u32 (cave) requests applied
 RMISS equ CTL+0x1108         ; u32 (cave) entries skipped (object not live)

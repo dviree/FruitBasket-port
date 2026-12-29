@@ -11,22 +11,22 @@
 #include "proto.h"
 #define PDIR "tests/build"
 #define L(...) (printf(__VA_ARGS__), putchar('\n'))
-#define CTL 0x8073e000ull   /* ctl.inc CTL_VA */
+#define CTL 0x80792000ull   /* ctl.inc CTL_VA */
 #define TXT 0x1f48000ull    /* some of the game's code: FruityMusic's song-line site (RADIO_STATION_TRACK 0x139c0b0) is in it */
 static pid_t g_pid = 5; static uint64_t g_cr3 = 1;
 static double g_now = 1000; static double phone_now(void) { return g_now; }
-static uint8_t mem[0x805b0000 - 0x805ac000], ctl[0x2000], modhead[0x40], txt[0x1000], area_call[16], area_chk[8];
+static uint8_t mem[0x805f0000 - 0x805ec000], ctl[0x2000], modhead[0x40], txt[0x1000], area_call[16], area_chk[8];
 static int allz(const uint8_t *b, size_t n) { for (size_t i = 0; i < n; i++) if (b[i]) return 0; return 1; }
 static uint32_t g_session = 42;
 static int g_symdone = 1; static int sym_done(void) { return g_symdone; }
 uint64_t sceKernelGetTscFrequency(void) { return 1000; }
 static uint8_t pad_site[16] = {0x81,0xe1,0,1,0,0,0x0f,0xb7,0xc0,9,0xc8,9,0xd0,0x89,0x43,0x30};
 static uint8_t *M(uint64_t a) {
-    if (a >= 0x805ac000 && a < 0x805b0000) return mem + (a - 0x805ac000);
+    if (a >= 0x805ec000 && a < 0x805f0000) return mem + (a - 0x805ec000);
     if (a >= CTL && a < CTL + 0x2000) return ctl + (a - CTL);
     if (a >= 0x5e1e97f && a < 0x5f27968) return area_call + (a - 0x5e1e97f);   /* the district logic's call to the unlock setter */
     if (a >= 0x5f27880 && a < 0x5f27888) return area_chk + (a - 0x5f27880);    /* its visited check */
-    if (a >= 0x801a0000 && a < 0x801a0040) return modhead + (a - 0x801a0000);
+    if (a >= 0x801ac000 && a < 0x801ac040) return modhead + (a - 0x801ac000);
     if (a >= 0x878a210 && a < 0x8812660) return pad_site + (a - 0x878a210);
     if (a >= TXT && a < TXT + 0x1000) return txt + (a - TXT);
     printf("FAIL: bad address %#llx\n", (unsigned long long)a); exit(1);
@@ -66,7 +66,7 @@ static int ask(const char *tag, uint64_t addr, const void *nw, const void *old, 
 }
 int main(void) {
     remove("tests/build/code"); remove("tests/build/hooks"); g_ncon = 1;
-    static const uint8_t sig[16] = {0x48,0x83,0x3d,0xc2,0xe0,0x18,0x00,0x00,0x75,0xac,0xeb,0xb6,0x31,0xdb,0xeb,0xe7};
+    static const uint8_t sig[16] = {0x48,0x83,0x3d,0xb2,0x18,0x1a,0x00,0x00,0x75,0xac,0xeb,0xb6,0x31,0xdb,0xeb,0xe7};
     static const uint8_t pro[4] = {0x55, 0x48, 0x89, 0xe5};
     static const uint8_t prolog[8] = {0x55,0x48,0x89,0xe5,0x41,0x56,0x53,0x48};   /* the site's own bytes */
     for (int i = 0; i < 0x1000; i++) txt[i] = (uint8_t)(i * 7 + 1);
@@ -75,7 +75,7 @@ int main(void) {
     uint64_t blk = 0;
 
     CHECK(hk_write("fm.song", site, jmp, prolog, 8) == PH_CODE_NOPOOL);   /* the game's module not checked yet: nothing written */
-    memcpy(M(0x801a0010), pro, 4); memcpy(M(CP_END - 16), sig, 16); CHECK(cp_module() == 1);
+    memcpy(M(0x801ac010), pro, 4); memcpy(M(CP_END - 16), sig, 16); CHECK(cp_module() == 1);
     CHECK(cp_alloc("fm.cave", 64, site, &blk) == 0);
 
     /* compare and write: the old bytes there -> written in one aligned store, read back, the site now ours */
@@ -115,7 +115,7 @@ int main(void) {
     CHECK(hk_write("fm.x", 0x9369b00, jmp, prolog, 8) == PH_CODE_RANGE);             /* the padding: other mods' caves */
     CHECK(hk_write("fm.x", 0xa5bdfe0, jmp, prolog, 8) == PH_CODE_RANGE);             /* read-only data: fb_rodata_write */
     CHECK(hk_write("fm.x", blk, jmp, prolog, 8) == PH_CODE_RANGE);                   /* a code-space block: fb_code_write */
-    CHECK(hk_write("fm.x", 0x805ae000, jmp, prolog, 8) == PH_CODE_RANGE && hk_write("fm.x", 0x805ae108, jmp, prolog, 8) == PH_CODE_RANGE);   /* springboards (host.c SPRING, SPRING2) */
+    CHECK(hk_write("fm.x", 0x805ee000, jmp, prolog, 8) == PH_CODE_RANGE && hk_write("fm.x", 0x805ee108, jmp, prolog, 8) == PH_CODE_RANGE);   /* springboards (host.c SPRING, SPRING2) */
     /* phoned's own hook sites (and the code after each that it checks): never */
     CHECK(hk_write("fm.x", SITE, jmp, prolog, 8) == PH_CODE_BUSY && hk_write("fm.x", ESITE - 4, jmp, prolog, 8) == PH_CODE_BUSY);
     CHECK(hk_write("fm.x", WSITE + 8 + 60, jmp, prolog, 4) == PH_CODE_BUSY && hk_write("fm.x", NSITE, jmp, prolog, 1) == PH_CODE_BUSY);

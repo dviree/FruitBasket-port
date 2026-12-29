@@ -87,20 +87,20 @@ _Static_assert(NFILES == 3, "framework files: launcher, home, tile");
 
 // ---- eboot sites / caves ----
 #define SITE  0x1e6c490ull   // load
-#define CAVE  0x805af100ull
+#define CAVE  0x805ef100ull
 #define ESITE 0x36643f0ull   // event
-#define ECAVE 0x805af500ull
+#define ECAVE 0x805ef500ull
 #define WSITE 0x1e5b1fcull   // walker
-#define WCAVE 0x805af600ull
+#define WCAVE 0x805ef600ull
 #define NSITE 0x707b990ull   // notify (script thread)
-#define NCAVE 0x805ae200ull
-#define GCAVE 0x805aea00ull   // grid (called from NCAVE)
+#define NCAVE 0x805ee200ull
+#define GCAVE 0x805eea00ull   // grid (called from NCAVE)
 #define PSITE 0x6e7eb20ull   // always-on (GET_ENTITY_COORDS, pp.asm)
 #define PSITE_025 0x6f98eb0ull   // PLAYER_PED_ID: only adopt a previous host's jump, never install one here
-#define PCAVE 0x805af700ull
-#define RCAVE 0x805afc00ull   // list rows (r.asm), called by the always-on hook: written and compared with it
+#define PCAVE 0x805ef700ull
+#define RCAVE 0x805efc00ull   // list rows (r.asm), called by the always-on hook: written and compared with it
 #define R_MAX 0x300
-#define FCAVE 0x805afa00ull   // game toasts / help text (fs.asm), called by the always-on hook: written and compared with it
+#define FCAVE 0x805efa00ull   // game toasts / help text (fs.asm), called by the always-on hook: written and compared with it
 #define F_MAX 0x200
 static const uint8_t ORIG[8]  = {0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56};
 static const uint8_t EORIG[8] = {0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56};
@@ -109,7 +109,7 @@ static const uint8_t NORIG[8] = {0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56}
 static const uint8_t PORIG[8] = {0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56};
 
 // ---- control block (see docs/internals.md) ----
-#define CTL   CTL_VA        // caves.h, from ctl.inc: 0x8073e000 (0.2.2 and older: 0xE7C2000, the game's own table - issue #8)
+#define CTL   CTL_VA        // caves.h, from ctl.inc: 0x80792000 (0.2.2 and older: 0xE7C2000, the game's own table - issue #8)
 #define CTL_N 0x1080
 #define READY (CTL + 0x00)
 #define CALLS (CTL + 0x04)
@@ -327,24 +327,24 @@ static void jmp_at(uint8_t j[8], const uint8_t orig[8], uint64_t site, uint64_t 
 // site's displaced instructions. So a host replaces a hook's code while the game runs: SBEN 0, wait for SBIN 0, rewrite,
 // SBEN 1. A thread counts itself in (a locked add) before it reads SBEN: once the host has cleared SBEN and then reads
 // SBIN 0, no thread is in the code and none can enter it. Meanwhile the site runs the game's own code.
-#define SPRING 0x805ae000ull   // 4 entries of 0x40 (spring.inc)
+#define SPRING 0x805ee000ull   // 4 entries of 0x40 (spring.inc)
 #define SB_N   0x100
-#define SPRING2 0x805ae100ull  // the always-on hook's entry (sb2.asm; FruitBasket 0.2: a game hooked by a pre-0.2.0 test build gets it added)
+#define SPRING2 0x805ee100ull  // the always-on hook's entry (sb2.asm; FruitBasket 0.2: a game hooked by a pre-0.2.0 test build gets it added)
 #define SB2_N  0x40
-// The code space (fbcode.h, cp_*): the free end of the game module mapped at 0x801a0000; its top 8 KB is phoned's own
+// The code space (fbcode.h, cp_*): the free end of the game module mapped at 0x801ac000; its top 8 KB is phoned's own
 // code (spring.inc), the rest is handed out
-#define CP_END 0x805ac04eull
-#define CP_LO  0x805ac0c0ull
-#define CP_HI  0x805ae000ull   // (above: phoned's own code, spring.inc: 0x805ae000..0x805b0000)
+#define CP_END 0x805ec8deull
+#define CP_LO  0x805ec940ull
+#define CP_HI  0x805ee000ull   // (above: phoned's own code, spring.inc: 0x805ee000..0x805f0000)
 #define CP_N   64
 #define CODEF  PDIR "/code"
 #define HKF    PDIR "/hooks"     // per game process, like CODEF: only read after cp_session, which removes an earlier game's
 #define ROF    PDIR "/rodata"
 #define GMF    PDIR "/gpumem"
 #define CP_SETTLE 15.0   // seconds a code space mismatch must stay before it counts (cp_module)
-static const uint8_t CP_SIG[16] = {0x48,0x83,0x3d,0xc2,0xe0,0x18,0x00,0x00,0x75,0xac,0xeb,0xb6,0x31,0xdb,0xeb,0xe7};   // its last code bytes
+static const uint8_t CP_SIG[16] = {0x48,0x83,0x3d,0xb2,0x18,0x1a,0x00,0x00,0x75,0xac,0xeb,0xb6,0x31,0xdb,0xeb,0xe7};   // its last code bytes
 static int cp_module(void) {   // 1 the module is the known build, 0 another, -1 not loaded yet (unreadable, or still zero)
-    uint8_t sig[16], m[16]; if (dr(CP_END - 16, sig, 16) || dr(0x801a0010ull, m, 16)) return -1;
+    uint8_t sig[16], m[16]; if (dr(CP_END - 16, sig, 16) || dr(0x801ac010ull, m, 16)) return -1;
     if (!memcmp(sig, CP_SIG, 16)) return 1;
     // at the game's start the module's place may be mapped before its code is in: no prologue at its first function
     // yet, or the tail still zero - not loaded yet (asked again), not another build
@@ -538,6 +538,36 @@ static int ctl_place(void) {   // 0 ok, -1 not yet (asked again), -2 not for thi
     if (!allz(b, CTL_N) && app != HOST_ID) { L("control block %#llx: not zero and not ours (another payload's?) - off for this session", (unsigned long long)CTL); return -2; }
     return 0;
 }
+// The control block is in the page of the module's own data: is any of that from CTL up? Every place its code names by
+// itself (rip-relative, with the opcodes that take one) is looked at, once per game. 1 free, 0 not, -1 unreadable.
+#define MOD_LO 0x801ac000ull
+#define MOD_DATA_END 0x80794000ull
+static int data_free_in(const uint8_t *b, size_t n, uint64_t at, uint64_t *top) {   // code at `at`; *top: the highest place named in the page
+    int bad = 0;
+    for (size_t i = 3; i + 4 <= n; i++) {
+        if ((b[i - 1] & 0xc7) != 5) continue;   // ModRM: rip + disp32
+        uint8_t op = b[i - 2], pre = b[i - 3];
+        static const uint8_t OK[] = {0x01,0x03,0x09,0x0b,0x21,0x23,0x29,0x2b,0x31,0x33,0x38,0x39,0x3a,0x3b,0x63,0x80,0x81,0x83,0x84,0x85,0x86,0x87,0x88,0x89,0x8a,0x8b,0x8d,0xc6,0xc7,0xf6,0xf7,0xfe,0xff};
+        if (pre != 0x0f && !(i > 3 && b[i - 4] == 0xc5) && !memchr(OK, op, sizeof OK)) continue;
+        int32_t d; memcpy(&d, b + i, 4); uint64_t t = at + i + 4 + (int64_t)d;   // (a trailing immediate only adds up to 4)
+        if (t < MOD_DATA_END - 0x4000 || t >= MOD_DATA_END) continue;
+        if (t > *top) *top = t;
+        if (t + 4 >= CTL) bad++;
+    }
+    return !bad;
+}
+static int data_free(void) {
+    static pid_t pid; static int res; if (pid == g_pid) return res;
+    static uint8_t b[0x10000 + 8]; uint64_t top = 0; int ok = 1; double t0 = phone_now();
+    for (uint64_t a = MOD_LO; a < CP_END; a += 0x10000) {
+        size_t n = CP_END - a < sizeof b ? (size_t)(CP_END - a) : sizeof b;   // (8 bytes over: one across the border)
+        if (dr_pixels(a, b, n)) return -1;
+        ok &= data_free_in(b, n, a, &top);
+    }
+    pid = g_pid; res = ok;
+    L("control block %#llx: the module's own code names nothing past %#llx: %s (%.1f s)", (unsigned long long)CTL, (unsigned long long)top, ok ? "free" : "NOT free, off for this session", phone_now() - t0);
+    return ok;
+}
 static int ctl_reset(uint32_t session) {   // zeroed but for the springboard cells and our registered models (root names can't be registered twice per session)
     static uint8_t z[CTL_N], keep[0x100], keep2[0x50]; int kept = 0;
     if (!dr(CTL + 0xf80, keep, sizeof keep) && *(uint32_t *)keep == 9 && *(uint64_t *)(keep + 0x58) && rdw(APPID) == HOST_ID) kept = 1;
@@ -641,14 +671,19 @@ static int adopt(void) {   // every site jumps to our springboards: an earlier p
     if (hooks_on(g_hmask)) { L("hooks: could not turn them on"); return -1; }
     g_nt = 1; return 0;
 }
+static int install_wait(const char *why) {   // -1, and why, once a minute: never a silent wait
+    static pid_t p; static double t; double now = phone_now();
+    if (p != g_pid || now - t > 60) { p = g_pid; t = now; L("hooks: waiting: %s", why); }
+    return -1;
+}
 static int install(void) {   // into one game session; 0 = hooks in (or adopted), -1 = retry, -2 = refused this session
-    { int ok = game_build_ok(); if (ok < 0) return -1; if (!ok) return -2; }
+    { int ok = game_build_ok(); if (ok < 0) return install_wait("the game's code can't be read yet"); if (!ok) return -2; }
     if (hooks_decode()) return -2;
-    { int m = cp_module(); if (m < 0) return -1; if (!m) { L("the game module phoned's code goes in (at 0x801a0000) isn't the known build - off for this session"); return -2; } }
+    { int m = cp_module(); if (m < 0) return install_wait("the game module phoned's code goes in isn't loaded yet"); if (!m) { L("the game module phoned's code goes in (at 0x801ac000) isn't the known build - off for this session"); return -2; } }
     uint8_t s[NHOOK][8], j[NHOOK][8], cur[SB_N]; int ours = 0, orig = 0;
     for (int h = 0; h < NCORE; h++) {
         jmp_at(j[h], HK[h].orig, HK[h].site, sb_entry(h), HK[h].nops);
-        if (prw(HK[h].site, s[h], 8, 0)) return -1;
+        if (prw(HK[h].site, s[h], 8, 0)) return install_wait("a hook's place can't be read yet");
         ours += !memcmp(s[h], j[h], 8); orig += !memcmp(s[h], HK[h].orig, 8);
     }
     g_nt = 0; apps_unplace();
@@ -663,6 +698,7 @@ static int install(void) {   // into one game session; 0 = hooks in (or adopted)
     { uint8_t pre[0x40]; if (prw(CAVE - 0x40, pre, sizeof pre, 0) || !allz(pre, sizeof pre)) { L("load code area not free: off"); return -2; } }
     static const uint8_t z[0x20];
     { int p = ctl_place(); if (p) return p; }
+    { int d = data_free(); if (d <= 0) return d ? install_wait("the game module's code can't be read yet") : -2; }
     if (ctl_reset(session_new()) || dw(SBIN, z, sizeof z)) return -1;          // every hook off, no thread counted
     for (int h = 0; h < NCORE; h++) if (hook_write(h)) { L("%s code write failed", HK[h].name); return -1; }
     if (prw(SPRING, g_sb, SB_N, 1) || prw(SPRING, cur, SB_N, 0) || memcmp(cur, g_sb, SB_N)) { L("springboard write failed"); return -1; }
@@ -2500,8 +2536,8 @@ static void pic_chunk(struct app *a, const struct ph_pic *mp, ssize_t n) {   // 
 }
 // ---- code space for payloads (fbcode.h, PH_CODE): blocks of the free end of a game module's code ----
 // The eboot's code padding (0x92c92cc..0x92cc000) is where every code mod of the game goes, each at places of its own
-// choosing (VI-Patch, frame generation, phoned, apps): nobody can hand out space there. The module mapped at 0x801a0000
-// (its code ends at 0x805ac04e, its code mapping at 0x805b0000) has 16 KB of zeros no mod uses; rel32 reaches it from
+// choosing (VI-Patch, frame generation, phoned, apps): nobody can hand out space there. The module mapped at 0x801ac000
+// (its code ends at 0x805ec8de, its code mapping at 0x805f0000) has 14 KB of zeros no mod uses; rel32 reaches it from
 // eboot code above 0x5b0000. Blocks: 64-aligned, 64 apart, ud2 until their owner writes them, a ledger per game process
 // (<PDIR>/code, so a phoned taking over keeps it). Nothing is freed until the game closes; the same tag gets its block back.
 // "This game process" is its pid and its SESSION, never the pid alone: after a console restart GTA often gets the pid it

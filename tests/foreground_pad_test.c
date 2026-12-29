@@ -18,7 +18,7 @@ static int g_options, g_focus;
 #define OPT_CTL 0x6d0
 struct ctlt { uint64_t beat, sample; uint32_t session, spare[68], game; };
 _Static_assert(offsetof(struct ctlt, game) == 0x7f4 - OPT_CTL, "SESSION");
-#define CTL_AT 0x8073e000ul   /* the cave's movabs: the control block at its real address (mapped in main) */
+#define CTL_AT 0x80792000ul   /* the cave's movabs: the control block at its real address (mapped in main) */
 #define ctl (*(struct ctlt *)(CTL_AT + OPT_CTL))
 static uint32_t pad[16] __attribute__((section(".pad"), aligned(8)));
 extern int update(uint32_t *pad, unsigned ax, unsigned edx, unsigned ecx);

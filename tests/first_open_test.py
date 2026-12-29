@@ -50,7 +50,7 @@ harness = r'''
 #define HEAP_HI 0xf100000000ull
 static int heap(uint64_t p) { return p >= HEAP_LO && p < HEAP_HI; }
 // ---- made-up game memory: a sparse byte map (control block and heap alike) ----
-#define CTL 0x8073e000ull
+#define CTL 0x80792000ull
 #define AREQ (CTL + 0xf80)
 #define ATYPE (CTL + 0xf88)
 #define ANAME (CTL + 0xf90)

@@ -1,6 +1,8 @@
 FruitBasket 0.3.10 for the newer game update (PPSA38500). A changed build, not an official one.
 
-**Not tested on a console yet.** Close the game before you try it.
+**New:** FruitBasket gets into the game again: the free room it uses had moved in the newer game update. If it still cannot, the log now says why.
+
+**Not confirmed on a console yet.** Close the game before you try it.
 
 1. Start `FruitBasket-port.elf` before the game.
 2. Wait for "FruitBasket is ready", start the game and open the phone.

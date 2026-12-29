@@ -22,7 +22,7 @@ static void L(const char *fmt, ...) { va_list ap; va_start(ap, fmt); vsnprintf(g
 #define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (last log: %s)\n", __LINE__, #c, g_lastlog); fflush(stdout); _exit(1); } } while (0)
 
 /* ---- the fake game ---- */
-#define CTL 0x8073e000ull
+#define CTL 0x80792000ull
 #define HOST_ID 0x50484f4eu
 #define NC_SETTLE_S 10
 enum { H_NT, H_LOAD, H_EV, H_WK, H_PP };

@@ -65,7 +65,7 @@ harness = r'''
 #define NMODEL 7
 #define HEAP_LO 0xf000000000ull
 #define HEAP_HI 0xf100000000ull
-#define CTL 0x8073e000ull
+#define CTL 0x80792000ull
 static int heap(uint64_t p) { return p >= HEAP_LO && p < HEAP_HI; }
 ''' + fb + ctl + r'''
 static const char *const PG_NAMES[9] = {"PhoneHome", "PhoneTiles0", "PhoneTiles1", "PhoneTiles2", "PhoneTiles3", "PhoneTiles4", "PhoneTiles5", "PhoneTiles6", "PhoneTiles7"};

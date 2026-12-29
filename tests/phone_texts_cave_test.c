@@ -11,8 +11,8 @@
 #include <unistd.h>
 
 #define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); fflush(stdout); _exit(1); } } while (0)
-#define CTL     0x8073e000ull
-#define NT_BODY 0x805ae200ull
+#define CTL     0x80792000ull
+#define NT_BODY 0x805ee200ull
 #define TXT   (CTL + 0x140)
 #define VS1   (CTL + 0x420)
 #define VS2   (CTL + 0x424)
@@ -50,7 +50,7 @@ static void run(void) { ((void (*)(void))(uintptr_t)(NT_BODY + 0x768))(); }
 
 int main(int argc, char **argv) {
     if (argc != 2) { fprintf(stderr, "usage: %s nt.bin\n", argv[0]); return 2; }
-    map(CTL, 0x2000); map(0x805ae000, 0x2000); map(HEAP, 0x1000);
+    map(CTL, 0x2000); map(0x805ee000, 0x2000); map(HEAP, 0x1000);
     map(0x3c6f000, 0x1000); map(0x11ea000, 0x1000); map(0x707b000, 0x1000); map(0xeae1000, 0x1000);
     FILE *fp = fopen(argv[1], "rb"); if (!fp) { perror(argv[1]); return 2; }
     CHECK(fread((void *)(uintptr_t)NT_BODY, 1, 0x770, fp) > 0x768); fclose(fp);

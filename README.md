@@ -27,7 +27,7 @@ Using LeonidaLoader? If GTA VI won't start again after you close it, that comes 
 ## Apps
 
 - **FGNG**: all the settings of Sword_PDF's [FGNG](https://github.com/Swordpdf/ps5-fgng) frame generation on your phone.
-  `install-fgng.elf` also installs FGNG itself, version [1.0.0](https://github.com/Swordpdf/ps5-fgng/releases/tag/v1.0.0) straight from Sword's release.
+  In this port `install-fgng.elf` installs [FGNG Community v1.0.0-lsfg4](https://github.com/johnnybarroso/ps5-fgng-gta6-ppsa01547/releases/tag/v1.0.0-lsfg4) by johnnybarroso, which supports the newer game update.
 - **[FruityMusic](https://github.com/hadobedo/FruityMusic)**: play Jellyfin, Plex or local music on the in-game radio.
 - **[PedSwitcher](https://github.com/hadobedo/PedSwitcher)**: copy another ped's look onto Jason or Lucia.
 - **[Gully Bird](https://github.com/hadobedo/GullyBird)**: flap a gull through the towers with Cross.

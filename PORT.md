@@ -5,6 +5,7 @@ It is not an official build. Report problems with it to whoever gave it to you, 
 
 Changed: the game addresses, signatures and checksums (sdk/runtime, sdk/game) and the tests that name them; the feed
 manager is found through the object it is now part of.
+The FGNG app installs johnnybarroso's community build of FGNG (Swordpdf's 1.0.0 is for the older game only).
 Off in this port: area names (the call can't be written in one store), moving pictures (four system calls not found yet),
 and four entries of the address table for apps (SET_ENTITY_AS_MISSION_ENTITY, DOES_ENTITY_BELONG_TO_THIS_SCRIPT,
 NATIVE_FEED_TOAST, NATIVE_FEED_HELP).

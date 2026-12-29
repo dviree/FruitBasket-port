@@ -33,7 +33,7 @@ jobs:
       - name: Tests
         run: make test
       - name: Name the file
-        run: mkdir out && cp release/FruitBasket.elf out/FruitBasket-port.elf && sha256sum out/*.elf
+        run: mkdir out && cp release/FruitBasket.elf out/FruitBasket-port.elf && cp release/install-fgng.elf out/ && sha256sum out/*.elf
       - uses: actions/upload-artifact@v4
         with:
           name: FruitBasket-port
@@ -45,4 +45,4 @@ jobs:
           TAG: ${{ inputs.version }}
         run: |
           [[ "$TAG" =~ ^v[0-9A-Za-z._-]+$ ]] || { echo "bad tag"; exit 1; }
-          gh release create "$TAG" out/FruitBasket-port.elf --target "$GITHUB_SHA" --title "FruitBasket port $TAG" --notes-file .github/release-notes.md
+          gh release create "$TAG" out/*.elf --target "$GITHUB_SHA" --title "FruitBasket port $TAG" --notes-file .github/release-notes.md

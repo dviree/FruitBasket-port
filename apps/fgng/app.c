@@ -201,7 +201,7 @@ static int rested(void) {
 #ifdef __linux__
     char p[160]; snprintf(p, sizeof p, "%s/rested", ng_dir()); return !access(p, F_OK);
 #else
-    return !access("/data/fruitbasket/apps/ps5_fgng/rested", F_OK);
+    return !access("/data/fruitbasket/apps/ps5_fgng_community/rested", F_OK);
 #endif
 }
 static void show(void) {

@@ -134,6 +134,8 @@ driving_times=0
 fast_reverse=0
 # when the back of the car slides out it is pushed back in: 0 = off, 1 = light, 2 = strong
 catch_slides=0
+# 0 = the car's own, 1 = sport: each gear is held longer, the more throttle the longer
+gearbox=0
 # 1 = Speed it up (Jason) uses nitrous on straights and to overtake
 partner_nitro=1
 

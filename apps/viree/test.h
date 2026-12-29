@@ -40,7 +40,7 @@ static int t_do(char *path, char *body, const char **out) {
     static const char *const CAR[][2] = {{"type", "autodrive_type"}, {"semi", "semi_auto_drive"}, {"way", "give_way"}, {"flee", "police_evasion"}, {"flash", "auto_flash"},
         {"quiet", "quiet_siren"}, {"cine", "cinematic_drive"}, {"rival", "race_difficulty"}, {"fair", "fair_races"}};
     static const char *const H[] = {"steady_launch", "steady_corner", "steady_bikes", "steady_rain", "engine_power", "sturdy_vehicle", "tyres_never_burst", "seatbelt", "auto_indicators",
-        "brake_for_bends", "traction_control", "stability_control", "brake_strength", "launch_control", "launch_revs", "driving_times", "fast_reverse", "catch_slides"};
+        "brake_for_bends", "traction_control", "stability_control", "brake_strength", "launch_control", "launch_revs", "driving_times", "fast_reverse", "catch_slides", "gearbox"};
     char k[64], v[64];
     snprintf(T_last, sizeof T_last, "%s", path);
     *out = "ok";
@@ -48,7 +48,7 @@ static int t_do(char *path, char *body, const char **out) {
     if (!strcmp(path, "/api/config")) { for (char *l = strtok(body, "\n"); l; l = strtok(NULL, "\n")) if (sscanf(l, "%63[^=]=%63s", k, v) == 2) t_set(k, v); }
     else if (sscanf(path, "/api/race?k=%63[^&]&v=%63s", k, v) == 2) t_set(k, v);
     else if (sscanf(path, "/api/car?c=set&%63[^=]=%63s", k, v) == 2) {
-        if (!strcmp(k, "help")) { char d[2] = ""; if (strlen(v) != 18) return 400; for (int i = 0; i < 18; i++) { d[0] = v[i]; t_set(H[i], d); } }
+        if (!strcmp(k, "help")) { char d[2] = ""; if (strlen(v) != 19) return 400; for (int i = 0; i < 19; i++) { d[0] = v[i]; t_set(H[i], d); } }
         else for (size_t i = 0; i < sizeof CAR / sizeof *CAR; i++) if (!strcmp(CAR[i][0], k)) t_set(CAR[i][1], v);
     } else if (sscanf(path, "/api/radio?%63[^=]=%63s", k, v) == 2) { if (!strcmp(k, "vol")) t_set("radio_volume", v); else if (!strcmp(k, "mode")) t_set("radio_mode", v); }
     return 200;

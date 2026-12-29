@@ -31,6 +31,15 @@ send:
 release: all
 	mkdir -p release && cp sdk/build/phoned.elf release/FruitBasket.elf
 	for a in $(filter-out fruitbasket $(NOT_SERVED),$(APPS)); do $(MAKE) -C apps/$$a release && cp apps/$$a/build/install-*.elf release/; done   # (FruitBasket: in phoned)
+	$(MAKE) viree-apps
+
+# the VIREE VI apps (apps/viree) in one installer
+VIREE := vi_car vi_race vi_patches vi_weather vi_radio
+PS5_PAYLOAD_SDK ?= $(firstword $(wildcard $(HOME)/.local/opt/ps5-payload-sdk /opt/ps5-payload-sdk))
+viree-apps: $(VIREE)
+	mkdir -p release apps/viree/build
+	python3 sdk/tools/embed.py apps/viree/build/all_gen.h $(foreach a,CAR:vi_car RACE:vi_race PATCHES:vi_patches WEATHER:vi_weather RADIO:vi_radio,$(foreach n,$(word 1,$(subst :, ,$(a))),$(foreach d,apps/$(word 2,$(subst :, ,$(a)))/build,$(n)_ELF=$(d)/$(word 2,$(subst :, ,$(a))).elf $(n)_JSON=$(d)/app.json $(n)_ICON=$(d)/icon.bc7)))
+	$(PS5_PAYLOAD_SDK)/bin/prospero-clang -target x86_64-sie-ps5 -O2 -Wall -Isdk/runtime -Iapps/viree/build -o release/VIREE_VI-apps.elf apps/viree/install_all.c -lkernel_sys
 
 # Apps released on their own GitHub repos (FruityMusic, ps5-mvfg) come from their latest release: <REPO>/mirrors.json
 # (FruitBasket-repo keeps the list).
@@ -72,4 +81,4 @@ clean:
 	for a in $(APPS); do $(MAKE) -C apps/$$a clean; done
 	rm -rf release
 
-.PHONY: all host $(APPS) send-host send release repo test check layout preview app-desktop clean
+.PHONY: all host $(APPS) send-host send release viree-apps repo test check layout preview app-desktop clean

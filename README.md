@@ -26,6 +26,7 @@ Using LeonidaLoader? If GTA VI won't start again after you close it, that comes 
 
 ## Apps
 
+- **VIREE VI**: five apps for [VIREE VI](https://github.com/dviree/VIREE-VI): Car, Race, Patches, Weather and Radio, all in `VIREE_VI-apps.elf`. They need VIREE VI running (`apps/viree`).
 - **FGNG**: all the settings of Sword_PDF's [FGNG](https://github.com/Swordpdf/ps5-fgng) frame generation on your phone.
   In this port `install-fgng.elf` installs [FGNG Community v1.0.0-lsfg4](https://github.com/johnnybarroso/ps5-fgng-gta6-ppsa01547/releases/tag/v1.0.0-lsfg4) by johnnybarroso, which supports the newer game update.
 - **[FruityMusic](https://github.com/hadobedo/FruityMusic)**: play Jellyfin, Plex or local music on the in-game radio.

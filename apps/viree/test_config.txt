@@ -1,0 +1,201 @@
+# VIREE VI vdev -- 1 = on, 0 = off. Restart the game after a change.
+# sky_and_side_lighting_fix or no_dark_edges, not both.
+
+# --- Markov weather: this ELF chooses the weather instead of the game ---
+weather_markov=0
+weather_interval_min=10
+# 0 = random seed every game start
+weather_seed=0
+# weather_lock: off = Markov chooses; or always one weather: sunny clouds overcast dark_overcast misty fog
+#   drizzle shower rain thunder thunderstorm (storm) hurricane sandstorm. Can be changed while playing.
+weather_lock=off
+# weather_hold_hours: each weather lasts this many hours on the game clock (1..240); 0 = weather_interval_min real minutes
+weather_hold_hours=48
+
+# --- XML patches ---
+# --- Real Snow (from GTAVI CustomPatch v1.6.0-test) ---
+# weather_snow: snowfall, snow on the ground and snow weather FX; 1 = on, 0 = off (can be changed while playing)
+weather_snow=1
+# snow_intensity: 1 = light, 2 = normal, 3 = heavy
+snow_intensity=3
+
+# --- Weather fix and Rain fix (Leonida Enhanced Edition), Water Sun Fix (Diner0l); can be changed while playing ---
+# leonida_weather_fix: 1 = weather a mission left stuck is let go, the season follows the story (rests while
+# weather_markov or weather_lock choose the weather)
+leonida_weather_fix=1
+# rain_fix: 1 = rain days really rain (the seasons' rain weather has no rain clouds in the game)
+rain_fix=1
+# water_sun_fix: 1 = the sun's path on water dims when clouds cover the sun (takes a minute or so to show)
+water_sun_fix=0
+
+# --- From Leonida Enhanced Edition 3.1.0, newer game update only; can be changed while playing ---
+# coke_baggie: 1 = a used Coke Baggie works; needs remove_regional_censorship=1. A save loaded while the items are hidden loses them
+coke_baggie=1
+# manifesticks: 1 = Basic Beach and The Lock Box sell the Vitality and the Pure Manifestick, $5 each; needs remove_regional_censorship=1
+manifesticks=1
+# heavy_thunder: 1 = heavier rain in thunderstorms, also for weather_lock=thunderstorm
+heavy_thunder=1
+
+# --- Auto Drive (Kerosene), started on the web page ---
+# autodrive_type: racing (AutoDrive 2.0) or partner (Speed it up, Jason)
+autodrive_type=racing
+# autodrive_speed: 30 to 200 km/h
+autodrive_speed=90
+# read from the game's own driver (button on the web page), for autodrive_type=driver
+driver_style=1114115
+driver_speed=180
+# read from the police (button on the web page), for autodrive_type=police; 0 = not yet
+police_style=1507860
+police_speed=250
+police_race=1
+# give_way: the traffic makes way for you. 0 = no, 1 = while Auto Drive drives (not calm), 2 = also when you drive
+give_way=1
+# police_evasion: 1 = with stars Auto Drive drives away from the police first, then on
+police_evasion=1
+# fair_races: 1 = the others in a race get no help from the game (no rubber banding)
+fair_races=1
+# race_difficulty: how fast the others in a race are. 0 very easy, 1 easy, 2 medium, 3 normal, 4 hard; all but 3 turn the rubber banding off too
+race_difficulty=1
+# auto_flash: flash at the car ahead when the traffic is to make way. 0 = no, 1 = the headlights, 2 = the indicators too
+auto_flash=2
+# quiet_siren: 1 = when the traffic is to make way your car counts as one with its siren on, without sound or lights (the game's own way)
+quiet_siren=0
+# cinematic_drive: the game's own auto drive in the cinematic camera. 0 = as it is, 1 = R2 after Speed 3 gives Speed it up (Jason), 2 = that at once
+cinematic_drive=1
+
+# phone_menu: VIREE VI in the game's phone, in the place of News: 1 = yes, 0 = no
+phone_menu=1
+# semi_auto_drive: 1 = you can help Auto Drive with the stick and the triggers without ending it
+semi_auto_drive=0
+
+# auto_update: 1 = update this ELF through Payload Manager (Payload API) when it was installed from our source: at start, after a game, every 10 min
+auto_update=1
+
+# --- Custom radio (VI-Patch's radio player): your music from /data/vi-patch/radio/ or USB:/radio/ ---
+# custom_radio: 1 = play it (starts 15 s after the game); set the game radio to Off while it plays
+custom_radio=1
+# radio_volume: 0..100
+radio_volume=70
+# radio_mode: car = only in vehicles, always = everywhere
+radio_mode=car
+# radio_station: 1 = your music as a station on the car radio's wheel, always on unless you turn it off (needs custom_radio=1, radio_mode is not used)
+radio_station=1
+# web_ui: 1 = settings, radio and log on http://<PS5 IP>:4206/
+web_ui=1
+
+# --- FGNG (ps5-fg-ng.elf), its own payload: while it runs, our patches go in through it at the
+# game's start ---
+# pro_auto: 1 = on a PS5 Pro the PSSR sky flash fix is applied too
+pro_auto=1
+
+# max_focus_save: 1 = Focus 4/4 for Jason and Lucia in the stats menu; the game saves it. 0 = your own level (kept
+# in max_focus_backup.txt) is put back, while playing or about two minutes after the next game start; then save
+max_focus_save=0
+
+# sprint_indoors: 1 = run in hotels, safe houses and shops (newer game update)
+sprint_indoors=1
+# hotel_travel: 1 = fast travel into and out of three hotels, with the D-pad at their doors (newer game update)
+hotel_travel=1
+
+# --- the vehicle you drive, after better-driving (newer game update) ---
+# steady launches: 0 = off, 1 = light, 2 = strong
+steady_launch=1
+# steady cornering: 0 = off, 1 = light, 2 = strong
+steady_corner=1
+# 1 = motorcycles too, half the push
+steady_bikes=0
+# 1 = up to half as much again in the rain
+steady_rain=1
+# 0 = the game's own, 1 = x1.25, 2 = x1.5, 3 = x2
+engine_power=0
+# 1 = axles hold, wheels stay on, the engine does not wear out
+sturdy_vehicle=1
+# 1 = bullets and kerbs leave the tyres whole
+tyres_never_burst=0
+# 1 = never thrown off a bike or out through the windscreen
+seatbelt=1
+# 1 = our own driver signals turns and lane changes
+auto_indicators=1
+# brakes for you before bends, along a race's course or the way to your waypoint: 0 = off, 1 = light, 2 = strong
+brake_for_bends=1
+# less engine power while the wheels spin: 0 = off, 1 = normal, 2 = sport (lets it spin more)
+traction_control=0
+# less engine power while the car slides: 0 = off, 1 = normal (from 5 degrees), 2 = sport (from 9)
+stability_control=0
+# 0 = the car's own, 1 = x1.25, 2 = x1.5, 3 = x2, 4 = x2.5, 5 = x3
+brake_strength=0
+# 1 = hold L2 and R2 at a standstill: the revs are held; let go of L2 to go
+launch_control=0
+# held at: 0 = 45, 1 = 60, 2 = 75, 3 = 90 % of the fastest the engine turns
+launch_revs=1
+# 1 = a notification with the time of each launch and each stop from over 95 km/h
+driving_times=0
+# you reverse faster: 0 = the car's own, 1 = up to about 60 km/h, 2 = up to about 90
+fast_reverse=0
+# when the back of the car slides out it is pushed back in: 0 = off, 1 = light, 2 = strong
+catch_slides=0
+# 1 = in a race you only steer: gas and brakes by themselves
+race_assist=0
+# 1 comfort, 2 sport, 3 racing, 4 aggressive racing
+race_assist_mode=3
+# km/h; 0 = no limit
+race_assist_max_speed=0
+# 1 = gas by itself
+race_assist_auto_throttle=1
+# 1 = brakes by itself
+race_assist_auto_brake=1
+# % of the mode's cornering
+race_assist_corner_grip=95
+# % earlier than the brakes would do
+race_assist_brake_margin=10
+# 1 = brakes for somebody you cannot get round any more
+race_assist_collision_avoidance=1
+# 1 = the speeds of the practised racing line, where there is one
+race_assist_racing_line=1
+# 1 = learns how each car brakes, holds and pulls
+race_assist_adaptive_learning=1
+# 1 = slower in the rain
+race_assist_rain_adjustment=1
+# 1 = your gas (R2) counts while you press it; your brake (L2) always does
+race_assist_manual_override=1
+# 1 = in a race engine x1.25, brakes x1.5, traction and stability control, unless yours are set higher
+race_advantage=0
+# 1 = Speed it up (Jason) uses nitrous on straights and to overtake
+partner_nitro=1
+
+# Full weather fix (181 days)
+full_weather_fix_181_days=0
+# Sky and side-lighting fix
+sky_and_side_lighting_fix=0
+# Remove Regional Censorship
+remove_regional_censorship=1
+# Autosave Every 5 Minutes
+autosave_every_5_minutes=1
+# Mandy replaces Lucia
+mandy_replaces_lucia=0
+# First person
+first_person=0
+# Smooth steering
+smooth_steering=1
+# Close game fix
+close_game_fix=1
+# Remote Play vibration fix
+remote_play_vibration_fix=1
+# Skip intro logos
+skip_intro_logos=1
+# No Dark Edges
+no_dark_edges=1
+# No Motion Blur
+no_motion_blur=1
+# No depth of field
+no_depth_of_field=1
+# No lens flare
+no_lens_flare=0
+# No Vignette
+no_vignette=1
+# PSSR sky flash fix (PS5 Pro)
+pssr_sky_flash_fix_ps5_pro=0
+# Max Relationship
+max_relationship=1
+# Max Criminal Profile
+max_criminal_profile=1

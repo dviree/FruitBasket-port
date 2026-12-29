@@ -1,0 +1,76 @@
+name: Payload Manager catalog
+on:
+  workflow_dispatch:
+  release:
+    types: [published, edited]
+  workflow_run:
+    workflows: [build]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/catalog.yml']
+permissions:
+  contents: write
+concurrency:
+  group: fruitbasket-catalog
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'dviree/FruitBasket-port' && (github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Catalog the published port only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in {1..10}; do
+            if gh api repos/dviree/FruitBasket-port/releases/latest > "$RUNNER_TEMP/latest.json"; then break; fi
+            sleep 15
+          done
+          python3 - "$RUNNER_TEMP/latest.json" <<'PY'
+          import hashlib, json, pathlib, re, sys, urllib.request
+          release = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          tag = release["tag_name"]
+          def key(t):
+              m = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)(?:-port[.-]?(\d+))?", t)
+              if not m:
+                  raise ValueError("Unsupported release tag")
+              return tuple(map(int, m.groups("0")))
+          key(tag)
+          if release["draft"] or release["prerelease"]:
+              raise ValueError("Not a stable release")
+          base = "https://github.com/dviree/FruitBasket-port"
+          filename = "FruitBasket-port.elf"
+          asset, = [a for a in release["assets"] if a["name"] == filename]
+          url = f"{base}/releases/download/{tag}/{filename}"
+          limit = 32 * 1024 * 1024
+          if asset["browser_download_url"] != url or not 0 < asset["size"] <= limit:
+              raise ValueError("Unexpected asset")
+          with urllib.request.urlopen(url, timeout=60) as response:
+              data = response.read(limit + 1)
+          sha = hashlib.sha256(data).hexdigest()
+          if len(data) != asset["size"] or not data.startswith(b"\x7fELF") or asset.get("digest") not in (None, "sha256:" + sha):
+              raise ValueError("Invalid asset or digest")
+          path = pathlib.Path("repo.json")
+          if path.exists():
+              old, = json.loads(path.read_text())["payloads"]
+              if key(old["version"]) > key(tag) or (key(old["version"]) == key(tag) and old["checksum"] != sha):
+                  raise ValueError("Refusing rollback or replaced binary")
+          item = dict(id="fruitbasket-port", name="FruitBasket Port", filename=filename, url=url,
+                      description="Unofficial FruitBasket port for GTA VI PPSA38500 (003). Start before the game. Disable VIREE VI phone menu. Do not update from the in-game store.",
+                      version=tag, last_update=release["published_at"][:10], category="Game Patches",
+                      checksum=sha, author="dviree", details_url=f"{base}/releases/tag/{tag}", source=base)
+          path.write_text(json.dumps(dict(name="FruitBasket Port", payloads=[item]), indent=2) + "\n")
+          print(tag, sha)
+          PY
+          git add -- repo.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update FruitBasket Port catalog [skip ci]" -- repo.json
+          git push origin HEAD:main

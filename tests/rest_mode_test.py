@@ -6,7 +6,7 @@ rest_leave ends the running apps and payloads and starts the waker. Run from the
 import os, subprocess
 out = os.path.abspath('tests/build'); os.makedirs(out, exist_ok=True)
 host = open('sdk/runtime/host.c').read()
-sec = host[host.index('static int rest_due(double t)'):host.index('// First run of a new version:')]
+sec = host[host.index('static int rest_due(double t)'):host.index('// The VIREE VI apps (apps/viree), built')]
 c = r'''#include <stdio.h>
 #include <stdint.h>
 #include <string.h>

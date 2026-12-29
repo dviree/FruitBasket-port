@@ -4356,6 +4356,7 @@ static void apps_launch(double t) {
 // an install, at once when it has this one's springboards (it updates the hooks' code while the game runs and reads
 // phoned/seen for the screens the game showed), else once the game isn't running. One that
 // doesn't take over in 10 s is marked bad (phoned/bad) and not tried again.
+#include "port.h"
 #ifndef PHONED_VERSION
 #define PHONED_VERSION FB_VERSION
 #endif
@@ -4700,7 +4701,7 @@ int main(void) {
     struct stat ls; g_logsync = !stat(PDIR "/logsync", &ls);
     int logloads = !stat(PDIR "/logloads", &ls); uint32_t li = 0xffffffffu; int samples = 8;
     log_open(); unlink(PDIR "/stop");
-    L("---- FruitBasket %s phoned %s start (protocol %d, %d framework files, %u bytes)", FB_VERSION, PHONED_VERSION, PH_VER, NFILES, TOTAL + APPAREA);
+    L("---- FruitBasket %s phoned %s start (protocol %d, %d framework files, %u bytes)", PORT_VERSION, PHONED_VERSION, PH_VER, NFILES, TOTAL + APPAREA);
     if (g_logsync) L("logsync on: every log line goes to the drive at once (remove 'logsync' to stop)");
     if (handoff("start")) { log_close(); return 0; }   // a newer phoned is installed: it runs instead
     cleanup_once();
@@ -4755,7 +4756,7 @@ int main(void) {
         if (t >= g_quiet) { host_tick(t); pending_live(t); } PROF(1);
         if (g_store_at && t >= g_store_at && t >= g_quiet) { g_store_at = 0; store_ensure(); }
         if (!ready && t - t0 > 4) { ready = 1;   // started, its apps and boot payloads launched: say so (the PS5's own notification)
-            notify(g_guard ? "FruitBasket " FB_VERSION ": the game crashed last time - restart the PS5 before playing" : g_pid > 0 ? "FruitBasket " FB_VERSION " is ready - open the phone" : "FruitBasket " FB_VERSION " is ready - launch the game"); }
+            notify(g_guard ? "FruitBasket " PORT_VERSION ": the game crashed last time - restart the PS5 before playing" : g_pid > 0 ? "FruitBasket " PORT_VERSION " is ready - open the phone" : "FruitBasket " PORT_VERSION " is ready - launch the game"); }
         if (t - towner > 1.0) { FILE *fm = fopen(PDIR "/flipms", "r"); double v = 0; if (fm) { if (fscanf(fm, "%lf", &v) != 1) v = 0; fclose(fm); }
             if (v != g_flipms) { L("rim flip offset %.1f ms (flipms)", v); g_flipms = v; } }
         if (t - towner > 1.0) area_tick();

@@ -1,11 +1,13 @@
 FruitBasket 0.3.10 for the newer game update (PPSA38500). A changed build, not an official one.
 
-**New:** FruitBasket gets into the game again: the free room it uses had moved in the newer game update. If it still cannot, the log now says why.
+**New:** the notification on the console shows this port's version.
+
+FruitBasket gets into the game again: the free room it uses had moved in the newer game update. If it still cannot, the log now says why.
 
 **Not confirmed on a console yet.** Close the game before you try it.
 
 1. Start `FruitBasket-port.elf` before the game.
-2. Wait for "FruitBasket is ready", start the game and open the phone.
+2. Wait for "FruitBasket v0.3.10-port3 is ready", start the game and open the phone.
 
 **Frame generation:** `install-fgng.elf` adds the FGNG app to the phone and installs [FGNG Community v1.0.0-lsfg4](https://github.com/johnnybarroso/ps5-fgng-gta6-ppsa01547) by johnnybarroso. Start `FruitBasket-port.elf` first. Do not take FGNG from the store: that one is for the older game.
 

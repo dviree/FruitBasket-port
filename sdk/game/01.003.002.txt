@@ -1,0 +1,99 @@
+# GTA VI 01.003.002 (PPSA38500): game addresses phoned checks once per game run and hands to apps (phone_sym, fb_sym).
+# NAME  ADDRESS  [@SITE]  BYTES: the first 16 bytes at ADDRESS (code, read-only data), or for writable data at SITE, an
+# instruction that refers to it. An entry whose bytes don't match the running game is left out (phone_sym gives 0).
+# Names are ours (no public list of the game's natives yet). Add yours by PR: sdk/tools/gametable.py add fills in the bytes.
+
+# ---- natives (handlers: phone_native's fn) ----
+PLAYER_PED_ID                      0x6f98eb0               554889e541574156534883ec184c8b3d
+PLAYER_CHARACTER_KEY               0x6f995b0               554889e55350837f10004889fb0f889a
+GET_ENTITY_HEADING                 0x6e80330               554889e541574156534883ec184c8b3d
+DELETE_PED                         0x6f50990               554889e54157415641554154534883ec
+REQUEST_MODEL                      0x6fc3d20               554889e55350837f10004889fb0f88e2
+HAS_MODEL_LOADED                   0x6fc3e30               554889e55350837f10004889fb0f88f2
+IS_MODEL_VALID                     0x6fc3af0               554889e55350837f10004889fb0f88f2
+SET_MODEL_AS_NO_LONGER_NEEDED      0x6fc3c10               554889e55350837f10004889fb0f88e0
+PED_LOOK_READY                     0x6ecff50               554889e5415741564154534883ec204c
+PED_LOOK_APPLY                     0x6ecee10               554889e54157415641554154534881ec
+PED_LOOK_STAGE_ALLOC               0x6ed1110               554889e5415741564154534883ec104c
+PED_LOOK_STAGE_CAPTURE             0x6ed49c0               554889e54157415641554154534883ec
+PED_LOOK_STAGE_REMOVE              0x6ed3970               554889e55350837f10004889fb784148
+PED_LOOK_STAGE_ADD                 0x6ed1340               554889e54156534883ec104c8b35464d
+PED_LOOK_STAGE_FREE                0x6ed1010               554889e55350837f10004889fb0f88d0
+PED_HEIGHT_PRESET                  0x6ecfbc0               554889e54157415641554154534883ec
+
+# ---- game functions (FruityMusic: hooks and callers) ----
+RADIO_STATION_TRACK                0x139c0b0               554889e541565348833d719c3a090049
+AUDIO_DECODER_READ                 0x8705ce0               4989f2488bb73801000089d14885f60f
+ENTITY_AUDIO_HOLDER                0x191f030               488d87b0010000c3cccccccccccccccc
+SETTINGS_VFUNC_50                  0x7dbe40                488d8708080000c3cccccccccccccccc
+AUDIO_EMITTER_PED_VFUNC_80         0x1e795b0               554889e54157415641554154534883ec
+AUDIO_EMITTER_STATION_INSERT       0x3822140               554889e5415741564154534c8d751048
+AUDIO_EMITTER_POWER_INSERT         0x38204b0               554889e5415741564154534c8d751048
+
+# ---- vtables (FruityMusic): filled in as the game loads, so checked at an instruction that refers to them ----
+AUDIO_STREAM_PLAYER_VTABLE         0xa6f1688   @0x944989    8d05f9ccda09498906498b46604885c0
+RADIO_SPEECH_REQUEST_VTABLE        0xa272130   @0x9411f0    8d3d3a0f9309c5f957c0c4c179114754
+RADIO_SPEECH_TRACK_VTABLE          0xa68d558   @0x941222    8d0d30c3d409b97f00000049897ff048
+RADIO_CALLBACK_VTABLE              0xa64a5e8   @0x39b44bf   8d052361c9064889fb488907e8e00000
+DELEGATE_VTABLE                    0xa609120   @0x11ddbbe   8d055cb5420983cbfe4c8d0d8ab7d309
+TEXT_VTABLE                        0xa713e10   @0x8f31c05   8d0d05227e0148890848836008005dc3
+TEXTURE_VTABLE                     0xa6f4d40   @0xf03173    8d05c71b7f094889035b415e5dc34889
+AUDIO_EMITTER_PED_VTABLE           0xa6ace30   @0x47853de   8d054c7af205498906498bbee8030000
+AUDIO_EMITTER_VEHICLE_VTABLE       0xa6ad090   @0x4c6ebfc   8d058ee4a305b9ffffffffc5f857c0c5
+AUDIO_DECODER_VTABLE               0xa6f1a90   @0xe1c1e6    8d05a4588d09488903c7833401000000
+
+# ---- writable data, checked at an instruction that refers to it (FruityMusic) ----
+RADIO_OBJECT                       0xe008a10   @0x5bc566    8b3da4c4a40d488db570ffffff31c048
+AUDIO_STREAM_SLOTS                 0xe096400   @0x49062d    030dcd5dc00d4983f8ff41b800000000
+AUDIO_STREAM_PLAYER_POOL           0xe050580   @0x9cad8c    8b05ee57680d66837c0808ff488d1c08
+PAUSE_MENU_STATE                   0xdff7994   @0x1398b19   890575eec50c4c8b350af5c60c4d85f6
+RADIO_SPEECH_TABLE                 0xb12c4a0   @0x43ae3ad   8b35ede0d7064189f7be080000008d04
+TIME_FLAGS                         0xb10e3dc   @0xd7a956    0fb7057f3a390ac78530f2ffff010101
+SCRIPT_CONTEXTS                    0xaf193f8   @0x1141840   8b05b27bdd094531ff44893dfc9da00c
+TEXT_DICT_SETS                     0xea87a28   @0x701d82    8b05a05c380e4a833cf8000f84180100
+TEXT_DICT_ORDER                    0xea87a48   @0x7022c8    8b357a57380e48c1e2034889dfe85655
+TEXT_DICT_ORDER_COUNT              0xea87a44   @0x702236    8b0d0858380e3b0dfe57380e0f85bc00
+TEXT_ID_BASE                       0xea87938   @0x7021b0    031d8257380e81e3ffffff0f81fbffff
+TEXT_ID_GEN                        0xea8793c   @0x2219e87   8b35afda860c48894da089c1488b05ae
+TEXT_STORE_POOL                    0xea87968   @0x8f54b8b   8b0dd72db3054885c90f84bf0000000f
+TEXT_STORE_STRIDE                  0xea87970   @0x8f54b9a   0faf05cf2db305488b04014885c00f84
+TEXT_STORE_COUNT                   0xea87974   @0x8f54b62   3b050c2eb3050f83eb000000488b0d13
+TEXT_STORE_LOADED                  0xea87988   @0x8f54b6f   8b0d132eb30589c283e707c1ea030fb6
+EVENT_MANAGER                      0xea84ff0   @0x3663f3b   8b3daf10420b48890231c08942088942
+TEXTURE_KEY_BUCKETS                0xe696290   @0x1035513   8d15770d660d81e1ff0f000089c8488b
+TEXTURE_KEY_COUNTS                 0xe694280   @0x103552f   8d154bed650d48c1ef170fb70c4a4889
+TEXTURE_PAGES                      0xe693280   @0x1027ed6   8d35a4b3660d488b14d6482b0a488b72
+ICON_SLOTS                         0xea8b960   @0x4b3080    8b0dda885d0ec1e2048b74110c0fb67c
+GAME_CLOCKS                        0xead7f80   @0x4900be    8b05bc7e640e8b80481500003b83bc00
+PLAYER_PED_PTR                     0xdff8000   @0x45b454    8b05a6cbb90d4b8944e73843c6442748
+ENTITY_INDEX_MUL                   0xdff7fc4   @0x400164    0faf3d597ebf0d488b055e7ebf0d83c7
+ENTITY_INDEX_TABLE                 0xdff7fd0   @0x40016c    8b055e7ebf0d83c7110fb70478483dff
+ENTITY_POOL                        0xdff7fe0   @0x400182    8b0d587ebf0d480faf81180100004803
+COMPONENT_POOL                     0xb0eba00   @0x8193a8    8b0d52268d0a0fb74004488b7120488b
+GAME_TIME                          0xeab5d30   @0x45c04a    8b3de09c650e442bb87c010000488bbd
+SETTINGS_OBJECT                    0xea8bc40   @0x55562f    8b0d0b66530e4989c7488d1501682800
+AUDIO_LEVEL_MEDIA                  0xb1d2844   @0x5bc709    8b053561c10ac4e279581598eaa109c4
+AUDIO_LEVEL_OVERALL                0xb1d2858   @0x5bc741    8b051161c10ac4e1d22ac80fb60501ca
+AUDIO_MIX_RADIO_CATEGORY           0xb0fcb50   @0xd9de70    8b05daec350ac5ca2ad1c5ea581562dc
+AUDIO_MIX_CATEGORY_COUNT           0xeab5e88   @0x29f2ba4   8b35de320c0ce891e4a0fd48899db0f7
+AUDIO_MIX_CATEGORY_LEVELS          0xe070ed0   @0x571b37    8b0593f3af0d7509486bd170c5fa5804
+AUDIO_MIX_SETTINGS                 0xb1ce818   @0xc698dd    8b05354f560a4885c0744f486390d000
+AUDIO_MIX_MODIFIERS                0xe0cca08   @0x1245cde   8b3d246de80c4b8b3427e85332470749
+PAD0                               0xe37fcb0   @0x726e9e0   8d3dca121107e8a58151018b3d6f1811
+FEED_POST                          0x3cb6980               554889e54157415641554154534881ec
+FEED_BASE_CTOR                     0x3cb63b0               554889e54157415641554154534883ec
+FEED_TOAST_FROM_SCRIPT             0x3cb5c50               554889e54157415641554154534883ec
+FEED_HELP_FROM_SCRIPT              0x3cb68a0               554889e54157415641554154534883ec
+GAME_NEW                           0x19666c0               554889e541574156535064488b042500
+GAME_STR_ASSIGN                    0x23a31a0               554889e5415741564155415453504889
+FEED_MGR                           0xc683360   @0x3932087   891dd312d50848833da312d508007415
+FEED_TOAST_VTABLE                  0xa456db0   @0x2480812   8d059865fd074c897b1844897b204488
+FEED_TOAST_VTABLE2                 0xa456e80   @0x2480843   8d153766fd07488bbde0fcffffb97c4e
+FEED_HELP_VTABLE                   0xa441870   @0x3cb6315   8d0555b57806488d0d2eb478064c89f7
+FEED_HELP_VTABLE2                  0xa441750   @0x3cb619c   8d0daeb578064c89f7be96c739fe4889
+
+# ---- the PS5 keyboard (phone_text_input): the game's own sceImeDialog import stubs ----
+IME_DIALOG_GET_STATUS              0x92c7400               ff25b2f4470168f3000000e9b0f0ffff
+IME_DIALOG_GET_RESULT              0x92c7410               ff25aaf4470168f4000000e9a0f0ffff
+IME_DIALOG_TERM                    0x92c7420               ff25a2f4470168f5000000e990f0ffff
+IME_DIALOG_INIT                    0x92c7440               ff2592f4470168f7000000e970f0ffff

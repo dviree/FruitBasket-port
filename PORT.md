@@ -5,6 +5,8 @@ It is not an official build. Report problems with it to whoever gave it to you, 
 
 Changed: the game addresses, signatures and checksums (sdk/runtime, sdk/game) and the tests that name them; the feed
 manager is found through the object it is now part of.
+`install-fgng.elf` carries johnnybarroso's community build of Swordpdf's FGNG (01.003.001) in place of FGNG 1.0.0, which
+is for 01.002.001.
 Off in this port: area names (the call can't be written in one store), moving pictures (four system calls not found yet),
 and four entries of the address table for apps (SET_ENTITY_AS_MISSION_ENTITY, DOES_ENTITY_BELONG_TO_THIS_SCRIPT,
 NATIVE_FEED_TOAST, NATIVE_FEED_HELP).

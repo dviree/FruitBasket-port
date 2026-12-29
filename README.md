@@ -15,7 +15,7 @@ Install, update and remove apps and payloads from the phone. Needs a jailbroken 
 ## Install
 
 1. Send `FruitBasket.elf` from [Releases](../../releases/latest) before starting the game. You'll get a "FruitBasket is ready" notification.
-2. Start GTA VI (01.002.001) and open the phone. FruitBasket should appear on the home screen!
+2. Start GTA VI (01.003.001 or 01.003.002) and open the phone. FruitBasket should appear on the home screen!
 3. Not there? Close and reopen the phone a few times. Still missing? [Open an issue](../../issues/new) with `/data/fruitbasket/phoned/phoned.log` (FTP).
 
 Browse apps in the Apps tab. Updates, FruitBasket's own included, show up in Installed.
@@ -27,7 +27,7 @@ Using LeonidaLoader? If GTA VI won't start again after you close it, that comes 
 ## Apps
 
 - **FGNG**: all the settings of Sword_PDF's [FGNG](https://github.com/Swordpdf/ps5-fgng) frame generation on your phone.
-  `install-fgng.elf` also installs FGNG itself, version [1.0.0](https://github.com/Swordpdf/ps5-fgng/releases/tag/v1.0.0) straight from Sword's release.
+  `install-fgng.elf` also installs FGNG itself, in this port [johnnybarroso's community build](https://github.com/johnnybarroso/ps5-fgng-gta6-ppsa01547/releases/tag/v1.0.0-lsfg4) of it, for GTA VI 01.003.001.
 - **[FruityMusic](https://github.com/hadobedo/FruityMusic)**: play Jellyfin, Plex or local music on the in-game radio.
 - **[PedSwitcher](https://github.com/hadobedo/PedSwitcher)**: copy another ped's look onto Jason or Lucia.
 - **[Gully Bird](https://github.com/hadobedo/GullyBird)**: flap a gull through the towers with Cross.

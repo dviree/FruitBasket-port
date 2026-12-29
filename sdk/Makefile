@@ -82,12 +82,17 @@ $(B)/files.h: $(LAYOUT_DEPS)
 
 # the FruitBasket app, built into phoned (phoned installs / repairs it)
 STORE := ../apps/fruitbasket
+# and the VIREE VI apps (host.c viree_ensure)
+VIREE := vi_car vi_race vi_patches vi_weather vi_radio
+VI_UP = $(shell echo $(a) | tr a-z A-Z)
+VI_BLOBS = $(VI_UP)_ELF=../apps/$(a)/build/$(a).elf $(VI_UP)_JSON=../apps/$(a)/build/app.json $(VI_UP)_ICON=../apps/$(a)/build/icon.bc7
 $(B)/store.h: store-app $(B)/audiod.elf audiod/app.json
 	@mkdir -p $(B)
-	python3 tools/embed.py $@.new STORE_ELF=$(STORE)/build/fruitbasket.elf STORE_JSON=$(STORE)/build/app.json AUDIOD_ELF=$(B)/audiod.elf AUDIOD_JSON=audiod/app.json
+	python3 tools/embed.py $@.new STORE_ELF=$(STORE)/build/fruitbasket.elf STORE_JSON=$(STORE)/build/app.json AUDIOD_ELF=$(B)/audiod.elf AUDIOD_JSON=audiod/app.json $(foreach a,$(VIREE),$(VI_BLOBS))
 	@cmp -s $@.new $@ && rm $@.new || mv $@.new $@
 store-app:
 	$(MAKE) -C $(STORE)
+	for a in $(VIREE); do $(MAKE) -C ../apps/$$a || exit 1; done
 
 # maintainers: run the edit programs on the game's own files and check the needles (needs GTA6_UI_DIR)
 check:

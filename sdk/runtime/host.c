@@ -4648,6 +4648,46 @@ static int rest_tick(double t) {
     return 0;
 }
 
+// The VIREE VI apps (apps/viree), built into this port: put into the phone at its start, no installer of their own. One
+// that is there in the same or a newer version is left alone, and so is one that was removed in FruitBasket (VI_PUT says
+// which were put there once): it comes back with the next version of it.
+#define VI_PUT PDIR "/vi_apps"
+static void viree_ensure(void) {
+#ifdef FB_OWNED_PORTRAIT
+    return;
+#endif
+#ifndef FB_WAKE_COPY   // (the copy started after Rest Mode installs nothing)
+    static const struct { const char *slug; const uint8_t *elf, *json, *icon; size_t en, jn, in; } V[] = {
+#define VI(slug, N) {slug, N##_ELF, N##_JSON, N##_ICON, N##_ELF_SIZE, N##_JSON_SIZE, N##_ICON_SIZE}
+        VI("vi_car", VI_CAR), VI("vi_race", VI_RACE), VI("vi_patches", VI_PATCHES), VI("vi_weather", VI_WEATHER), VI("vi_radio", VI_RADIO)
+#undef VI
+    };
+    char *was = fb_slurp(VI_PUT, 1024, NULL), now[512] = ""; size_t k = 0;
+    for (size_t i = 0; i < sizeof V / sizeof *V; i++) {
+        char d[128], p[160], ver[16] = "", have[16] = "", line[64], sha[65] = "", bsha[65]; size_t n = 0;
+        fb_json_str((const char *)V[i].json, "version", ver, sizeof ver);
+        snprintf(d, sizeof d, FB_APPS "/%s", V[i].slug); snprintf(line, sizeof line, "%s %s\n", V[i].slug, ver);
+        snprintf(p, sizeof p, "%s/app.json", d); char *j = fb_slurp(p, 8192, NULL); fb_json_str(j, "version", have, sizeof have); free(j);
+        snprintf(p, sizeof p, "%s/app.elf", d); char *e = fb_slurp(p, 16 << 20, &n); if (e) sha_hex(e, n, sha);
+        free(e); sha_hex(V[i].elf, V[i].en, bsha);
+        int r = 0, there = sha[0] && have[0], off = !there && was && strstr(was, line);
+        if (off) L("%s: removed, left out", V[i].slug);
+        else if (!there || fb_vercmp(have, ver) < 0 || (!fb_vercmp(have, ver) && strcmp(sha, bsha))) {
+            mkdir(d, 0777);
+            r = fb_put(p, V[i].elf, V[i].en);
+            snprintf(p, sizeof p, "%s/icon.bc7", d); r = r || fb_put(p, V[i].icon, V[i].in);
+            snprintf(p, sizeof p, "%s/app.json", d); r = r || fb_put(p, V[i].json, V[i].jn);
+            if (!r && there) {   // an older copy that runs leaves (it isn't the owner any more), apps_launch starts this one
+                snprintf(p, sizeof p, "%s/owner", d); fb_put(p, "update", 6); snprintf(p, sizeof p, "%s/start", d); fb_put(p, "", 0); }
+            L("%s %s -> %s: %s", V[i].slug, have[0] ? have : "missing", ver, r ? "install failed" : "installed");
+        }
+        if (!r) k += (size_t)snprintf(now + k, sizeof now - k, "%s", line);
+    }
+    if (!was || strcmp(was, now)) fb_put(VI_PUT, now, k);
+    free(was);
+#endif
+}
+
 // First run of a new version: test leftovers and the logs of apps that are gone. Once per FruitBasket version
 // (phoned/cleaned). Never an app's own data: an app folder goes only when it has no app.elf and nothing but the files a
 // run leaves (logs, owner, started, booted, triggers); temporary install files only once they're 10 minutes old.
@@ -4713,7 +4753,7 @@ int main(void) {
     g_rows_off = !access(NOROWS, F_OK); if (g_rows_off) L("list rows: off (%s): apps with a list show their Needs screen", NOROWS);
     L("game toasts: %s", !access(NOTOASTS, F_OK) ? "off (" NOTOASTS ")" : "on");
     ids_load(); keep_load(phone_now());
-    { struct stat hs; if (!stat(HOSTPKG "/app.elf", &hs) && time(NULL) - hs.st_mtime < 30) { g_store_at = phone_now() + STORE_WAIT; L("just installed: checking the FruitBasket app in %.0f s", STORE_WAIT); } else store_ensure(); audiod_ensure(); }
+    { struct stat hs; if (!stat(HOSTPKG "/app.elf", &hs) && time(NULL) - hs.st_mtime < 30) { g_store_at = phone_now() + STORE_WAIT; L("just installed: checking the FruitBasket app in %.0f s", STORE_WAIT); } else store_ensure(); audiod_ensure(); viree_ensure(); }
     guard_load(); rest_files();
     char tok[48]; snprintf(tok, sizeof tok, "phoned %d-%.6f", (int)getpid(), phone_now());
     snprintf(ot_owner, sizeof ot_owner, "%s", tok);

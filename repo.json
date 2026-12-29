@@ -5,14 +5,14 @@
       "id": "fruitbasket-port",
       "name": "FruitBasket Port",
       "filename": "FruitBasket-port.elf",
-      "url": "https://github.com/dviree/FruitBasket-port/releases/download/v0.3.10-port8/FruitBasket-port.elf",
+      "url": "https://github.com/dviree/FruitBasket-port/releases/download/v0.3.10-port9/FruitBasket-port.elf",
       "description": "Unofficial FruitBasket port for GTA VI PPSA38500 (003). Start before the game. Disable VIREE VI phone menu. Do not update from the in-game store.",
-      "version": "v0.3.10-port8",
+      "version": "v0.3.10-port9",
       "last_update": "2026-12-29",
       "category": "Game Patches",
-      "checksum": "8b12c1ed9ae57485bb89bff4c8a81c62c374ea159219ab3d32c30c09a1d792e4",
+      "checksum": "babb81a5017066fa6b0e73d79acd7a41995ea36902c890db4389375f7b9e7ca4",
       "author": "dviree",
-      "details_url": "https://github.com/dviree/FruitBasket-port/releases/tag/v0.3.10-port8",
+      "details_url": "https://github.com/dviree/FruitBasket-port/releases/tag/v0.3.10-port9",
       "source": "https://github.com/dviree/FruitBasket-port"
     }
   ]

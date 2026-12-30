@@ -20,7 +20,6 @@ const struct vi_row vi_rows[] = {
     {VI_CAR, "Flash at Cars Ahead", "auto_flash", "Off|Headlights|And indicators", 0, "When the traffic is to make way", "flash", 0},
     {VI_CAR, "Quiet Siren", "quiet_siren", VI_OFFON, "The traffic reacts as to a police car. No sound, no blue lights", "quiet", 0},
     {VI_CAR, "Cinematic Camera", "cinematic_drive", "The game's own|After Speed 3|At once", 0, "When Speed it up (Jason) drives there", "cine", 0},
-    {VI_HELP, "Max Performance", "max_performance", VI_OFFON, "Engine x5, +40 % top speed, grip and brakes x3, armour", 0, 0},
     {VI_HELP, "Engine Power", "engine_power", "The car's own|x1.25|x1.5|x2|x3|x5", 0, "More pull", 0, 0},
     {VI_HELP, "Top Speed", "top_speed", "The car's own|+10 %|+20 %|+30 %|+40 %", 0, "For every car you drive", 0, 0},
     {VI_HELP, "Grip", "grip", "The car's own|x1.5|x2|x3", 0, "Presses the car onto the road, the faster the more", 0, 0},

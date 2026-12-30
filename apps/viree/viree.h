@@ -18,6 +18,7 @@ struct vi_row {
     const char *also;             // VI_CFG: written with it when it is turned on, e.g. "weather_markov=0"
 };
 #define VI_OFFON "Off|On", 0
+#define VI_PAGE 7                 // rows on the screen at once: L1 and R1 move the selector by so many
 extern const struct vi_row vi_rows[];
 extern const int vi_nrows;
 extern const char vi_extra[];     // one more path that is read with the settings ("" none)

@@ -261,6 +261,12 @@ void app_tick(double now) {
 void app_event(int ev) {
     g_now = phone_now();
     if (ev == PHONE_EV_SHOWN) { g_read = -9; return; }
+    if (ev == PHONE_EV_TAB_L1 || ev == PHONE_EV_TAB_R1) {
+        int to = g_focus + (ev == PHONE_EV_TAB_R1 ? VI_PAGE : -VI_PAGE);
+        if (!g_s || !g_s->ok) return;
+        g_focus = to < 0 ? 0 : to >= vi_nrows ? vi_nrows - 1 : to;
+        phone_list_focus(0, g_focus); show(); return;
+    }
     int left = PHONE_EV_IS_ROW_LEFT(ev), i = PHONE_EV_ROW_OF(ev);
     if (PHONE_EV_IS_ROW_FOCUS(ev)) { if (i < vi_nrows) g_focus = i; show(); return; }
     if ((!PHONE_EV_IS_ROW(ev) && !left) || i >= vi_nrows || !g_s || !g_s->ok) return;

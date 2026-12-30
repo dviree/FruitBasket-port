@@ -4,7 +4,7 @@
 #include "../viree/viree.h"
 #define LEVELS "Off|Light|Strong", 0
 const struct vi_row vi_rows[] = {
-    {VI_DO, "Drive the Race", "/api/car?c=race", 0, 0, "Rival AI drives. On the grid or in the middle of the race", 0, 0},
+    {VI_DO, "Drive the Race", "/api/car?c=race", 0, 0, "Race AI drives. On the grid or in the middle of the race", 0, 0},
     {VI_DO, "Stop", "/api/car?c=stop", 0, 0, "You drive again", 0, 0},
     {VI_CAR, "Race Difficulty", "race_difficulty", "Very Easy|Easy|Medium|Normal|Hard", 0, "How fast your rivals are. Also in the middle of a race", "rival", 0},
     {VI_CAR, "Fair Races", "fair_races", VI_OFFON, "The game does not help your rivals catch up", "fair", 0},

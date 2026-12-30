@@ -66,7 +66,7 @@ def icon(kind):
 
 def make(name, slug, kind, description, rows):
     path = os.path.join(HERE, '../%s/icon.png' % slug)
-    app = App(author='dviree', name=name, slug=slug, glyph='APP_ICON_CAMERA_SMALL', icon=path, version=VERSION, description=description,
+    app = App(author='dviree', name=name, slug=slug, glyph='APP_ICON_CAMERA_SMALL', icon=path, version=VERSION, tab_keys=True, description=description,
               about=dict(by='VIREE VI by dviree', links=[('GitHub', 'dviree', 'https://github.com/dviree/VIREE-VI')], note='Made with FruitBasket SDK'),
               **dict(look.app_args(), footer_height=STRIP_H))
     look.use(app, {0: name})

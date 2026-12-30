@@ -15,7 +15,7 @@
 #include "viree.h"
 extern int vi_port;
 static char T_cfg[40000], T_last[256];
-static const char *T_status = "{\"version\":\"v9.9.9\",\"game\":1,\"patches\":14,\"radio_on\":1,\"station\":\"ready\",\"songs\":3,\"radio\":\"playing 3/100 vol 83 mode always A ~ \\\"B\\\"\","
+static const char *T_status = "{\"version\":\"v9.9.9\",\"game\":1,\"patches\":14,\"radio_on\":1,\"station\":\"ready\",\"songs\":3,\"playlists\":3,\"playlist\":\"Jul\",\"list\":1,\"radio_running\":1,\"radio\":\"playing 3/100 vol 83 mode always A ~ \\\"B\\\"\","
     "\"weather_lock\":\"dark_overcast\",\"snow\":1,\"armour\":\"on 3 3\",\"drive\":\"on the way\",\"driving\":1,\"money\":\"+$100000, cash now $100500\",\"travel\":\"\"}";
 static const char *T_extra = "{\"on\":1,\"drives\":1,\"speed\":120,\"target\":150,\"state\":\"drives\",\"game\":1,\"p\":{\"no_dark_edges\":[\"skip\",\"conflict\",\"sky_and_side_lighting_fix\"],\"first_person\":[\"restart\",\"\",\"\"]}}";
 static volatile int T_refuse, T_quit, T_ls;
@@ -50,7 +50,7 @@ static int t_do(char *path, char *body, const char **out) {
     else if (sscanf(path, "/api/car?c=set&%63[^=]=%63s", k, v) == 2) {
         if (!strcmp(k, "help")) { char d[2] = ""; if (strlen(v) != 26) return 400; for (int i = 0; i < 26; i++) { d[0] = v[i]; t_set(H[i], d); } }
         else for (size_t i = 0; i < sizeof CAR / sizeof *CAR; i++) if (!strcmp(CAR[i][0], k)) t_set(CAR[i][1], v);
-    } else if (sscanf(path, "/api/radio?%63[^=]=%63s", k, v) == 2) { if (!strcmp(k, "vol")) t_set("radio_volume", v); else if (!strcmp(k, "mode")) t_set("radio_mode", v); }
+    } else if (sscanf(path, "/api/radio?%63[^=]=%63s", k, v) == 2) { if (!strcmp(k, "vol")) t_set("radio_volume", v); else if (!strcmp(k, "mode")) t_set("radio_mode", v); else if (!strcmp(k, "shuffle")) t_set("radio_shuffle", v); }
     return 200;
 }
 static void *t_serve(void *arg) {
@@ -117,6 +117,10 @@ static void t_all(void) {
         desktop_event(PHONE_EV_ROW_LEFT(i)); desktop_event(PHONE_EV_ROW(i)); t_run(800); assert(t_get(r->key, v) && !strcmp(v, was));   // back and on again: one value sent
         if (strlen(s->rows[i].title) + strlen(first) > 44) { printf("too long: %s %s\n", s->rows[i].title, first); abort(); }
     }
+    desktop_event(PHONE_EV_ROW_FOCUS(0)); desktop_event(PHONE_EV_TAB_R1);   // L1 / R1: a page on and back
+    assert(s->row_focus == (vi_nrows > VI_PAGE ? VI_PAGE : vi_nrows - 1)); desktop_event(PHONE_EV_TAB_L1); assert(!s->row_focus); desktop_event(PHONE_EV_TAB_L1); assert(!s->row_focus);
+    for (int i = 0; i < 6; i++) desktop_event(PHONE_EV_TAB_R1);
+    assert(s->row_focus == vi_nrows - 1);
     int k = 0; while (vi_rows[k].kind == VI_DO) k++;   // refused: it says so, and shows what is really set
     char was[64]; snprintf(was, sizeof was, "%s", s->rows[k].subtitle);
     T_refuse = 1; desktop_event(PHONE_EV_ROW(k)); t_run(600); assert(!strcmp(s->texts[1], "The game is not running")); t_run(2500); assert(!strcmp(was, s->rows[k].subtitle)); T_refuse = 0;

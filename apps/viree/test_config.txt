@@ -81,6 +81,7 @@ radio_volume=70
 radio_mode=car
 # radio_station: 1 = your music as a station on the car radio's wheel, always on unless you turn it off (needs custom_radio=1, radio_mode is not used)
 radio_station=1
+radio_shuffle=1
 # web_ui: 1 = settings, radio and log on http://<PS5 IP>:4206/
 web_ui=1
 

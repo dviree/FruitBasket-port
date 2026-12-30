@@ -17,10 +17,11 @@ int vi_port = 4206;       // VIREE VI's web page (the tests have their own)
 #define SETTLE_S .35     // a value that is stepped through is sent once it stands still
 enum { K_ON = 1, K_OFF, K_DO };
 
-// VIREE VI's driving helps in the order of its web page (HPK there, HP_CFG in its main.c): one digit each, all or none
+// VIREE VI's driving helps in the order of its web page (HPK there, HP_CFG in its main.c): one digit each. New ones come last there: an older VIREE VI gets as many as it knows
 static const char *const HELPS[] = {"steady_launch", "steady_corner", "steady_bikes", "steady_rain", "engine_power", "sturdy_vehicle",
     "tyres_never_burst", "seatbelt", "auto_indicators", "brake_for_bends", "traction_control", "stability_control", "brake_strength",
-    "launch_control", "launch_revs", "driving_times", "fast_reverse", "catch_slides", "gearbox", "grip", "top_speed", "max_performance"};
+    "launch_control", "launch_revs", "driving_times", "fast_reverse", "catch_slides", "gearbox", "grip", "top_speed", "max_performance",
+    "grip_offroad", "steering_lock", "slide_grip", "stick_to_ground"};
 #define NHELPS ((int)(sizeof HELPS / sizeof *HELPS))
 
 struct state { int ok; char cfg[40000], status[3000], extra[9000]; };
@@ -209,12 +210,14 @@ static int send_row(int i) {
     case VI_RACE: snprintf(path, sizeof path, "/api/race?k=%s&v=%s", r->key, g_val[i]); break;
     case VI_HELP: {
         char all[NHELPS + 1], v[32];
-        for (int k = 0; k < NHELPS; k++) {
+        int k = 0;
+        for (; k < NHELPS; k++) {
+            if (k >= 18 && !cfg_value(g_s->cfg, HELPS[k], v, sizeof v)) break;
             if (!cfg_value(g_s->cfg, HELPS[k], v, sizeof v) || v[0] < '0' || v[0] > '9' || v[1]) { note("This VIREE VI does not have it: update it"); g_read = -9; return 0; }
             all[k] = v[0];
             for (int j = 0; j < vi_nrows; j++) if (vi_rows[j].kind == VI_HELP && !strcmp(vi_rows[j].key, HELPS[k]) && g_val[j][0]) all[k] = g_val[j][0];
         }
-        all[NHELPS] = 0;
+        all[k] = 0;
         snprintf(path, sizeof path, "/api/car?c=set&help=%s", all);
         break; }
     default:

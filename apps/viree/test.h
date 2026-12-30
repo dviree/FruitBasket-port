@@ -40,7 +40,7 @@ static int t_do(char *path, char *body, const char **out) {
     static const char *const CAR[][2] = {{"type", "autodrive_type"}, {"semi", "semi_auto_drive"}, {"way", "give_way"}, {"flee", "police_evasion"}, {"flash", "auto_flash"},
         {"quiet", "quiet_siren"}, {"cine", "cinematic_drive"}, {"rival", "race_difficulty"}, {"racer", "race_driver"}, {"fair", "fair_races"}};
     static const char *const H[] = {"steady_launch", "steady_corner", "steady_bikes", "steady_rain", "engine_power", "sturdy_vehicle", "tyres_never_burst", "seatbelt", "auto_indicators",
-        "brake_for_bends", "traction_control", "stability_control", "brake_strength", "launch_control", "launch_revs", "driving_times", "fast_reverse", "catch_slides", "gearbox", "grip", "top_speed", "max_performance"};
+        "brake_for_bends", "traction_control", "stability_control", "brake_strength", "launch_control", "launch_revs", "driving_times", "fast_reverse", "catch_slides", "gearbox", "grip", "top_speed", "max_performance", "grip_offroad", "steering_lock", "slide_grip", "stick_to_ground"};
     char k[64], v[64];
     snprintf(T_last, sizeof T_last, "%s", path);
     *out = "ok";
@@ -48,7 +48,7 @@ static int t_do(char *path, char *body, const char **out) {
     if (!strcmp(path, "/api/config")) { for (char *l = strtok(body, "\n"); l; l = strtok(NULL, "\n")) if (sscanf(l, "%63[^=]=%63s", k, v) == 2) t_set(k, v); }
     else if (sscanf(path, "/api/race?k=%63[^&]&v=%63s", k, v) == 2) t_set(k, v);
     else if (sscanf(path, "/api/car?c=set&%63[^=]=%63s", k, v) == 2) {
-        if (!strcmp(k, "help")) { char d[2] = ""; if (strlen(v) != 22) return 400; for (int i = 0; i < 22; i++) { d[0] = v[i]; t_set(H[i], d); } }
+        if (!strcmp(k, "help")) { char d[2] = ""; if (strlen(v) != 26) return 400; for (int i = 0; i < 26; i++) { d[0] = v[i]; t_set(H[i], d); } }
         else for (size_t i = 0; i < sizeof CAR / sizeof *CAR; i++) if (!strcmp(CAR[i][0], k)) t_set(CAR[i][1], v);
     } else if (sscanf(path, "/api/radio?%63[^=]=%63s", k, v) == 2) { if (!strcmp(k, "vol")) t_set("radio_volume", v); else if (!strcmp(k, "mode")) t_set("radio_mode", v); }
     return 200;
@@ -92,6 +92,8 @@ static const struct desktop_screen *t_start(pthread_t *th) {
 static void t_all(void) {
     pthread_t th; const struct desktop_screen *s = t_start(&th);
     assert(s->row_count == vi_nrows && vi_nrows <= PHONE_ROWS_MAX);
+    { FILE *f = fopen("../layout.py", "r"); assert(f); char b[4000]; b[fread(b, 1, sizeof b - 1, f)] = 0; fclose(f); char *p = strstr(b, "rows="); assert(p);   // the page has a place for each
+      if (atoi(p + 5) != vi_nrows) { printf("layout.py: %s, app.c has %d\n", p, vi_nrows); abort(); } }
     for (int i = 0; i < vi_nrows; i++) {
         const struct vi_row *r = &vi_rows[i]; char was[32], v[32], first[64];
         desktop_event(PHONE_EV_ROW_FOCUS(i));

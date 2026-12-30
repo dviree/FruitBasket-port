@@ -41,7 +41,7 @@ heavy_thunder=1
 autodrive_type=racing
 # autodrive_speed: 30 to 200 km/h
 autodrive_speed=90
-race_driver=0
+race_driver=3
 # read from the game's own driver (button on the web page), for autodrive_type=driver
 driver_style=1114115
 driver_speed=180
@@ -110,7 +110,7 @@ steady_rain=1
 # 0 = the game's own, 1 = x1.25, 2 = x1.5, 3 = x2, 4 = x3, 5 = x5
 engine_power=0
 # 1 = axles hold, wheels stay on, the engine does not wear out
-sturdy_vehicle=1
+sturdy_vehicle=0
 # 1 = bullets and kerbs leave the tyres whole
 tyres_never_burst=0
 # 1 = never thrown off a bike or out through the windscreen
@@ -140,6 +140,15 @@ gearbox=0
 grip=0
 top_speed=0
 max_performance=0
+grip_offroad=0
+steering_lock=0
+slide_grip=0
+stick_to_ground=1
+leonida_speed=180
+leonida_style=0
+leonida_nitro=1
+unlimited_nitrous=0
+auto_slide_grip=1
 # 1 = Speed it up (Jason) uses nitrous on straights and to overtake
 partner_nitro=1
 

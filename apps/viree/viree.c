@@ -20,7 +20,7 @@ enum { K_ON = 1, K_OFF, K_DO };
 // VIREE VI's driving helps in the order of its web page (HPK there, HP_CFG in its main.c): one digit each, all or none
 static const char *const HELPS[] = {"steady_launch", "steady_corner", "steady_bikes", "steady_rain", "engine_power", "sturdy_vehicle",
     "tyres_never_burst", "seatbelt", "auto_indicators", "brake_for_bends", "traction_control", "stability_control", "brake_strength",
-    "launch_control", "launch_revs", "driving_times", "fast_reverse", "catch_slides", "gearbox"};
+    "launch_control", "launch_revs", "driving_times", "fast_reverse", "catch_slides", "gearbox", "grip", "top_speed", "max_performance"};
 #define NHELPS ((int)(sizeof HELPS / sizeof *HELPS))
 
 struct state { int ok; char cfg[40000], status[3000], extra[9000]; };

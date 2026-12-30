@@ -37,10 +37,11 @@ manifesticks=1
 heavy_thunder=1
 
 # --- Auto Drive (Kerosene), started on the web page ---
-# autodrive_type: racing (AutoDrive 2.0), partner (Speed it up, Jason) or five (AutoDrive V)
+# autodrive_type: racing (AutoDrive 2.0) or partner (Speed it up, Jason)
 autodrive_type=racing
 # autodrive_speed: 30 to 200 km/h
 autodrive_speed=90
+race_driver=0
 # read from the game's own driver (button on the web page), for autodrive_type=driver
 driver_style=1114115
 driver_speed=180
@@ -106,7 +107,7 @@ steady_corner=1
 steady_bikes=0
 # 1 = up to half as much again in the rain
 steady_rain=1
-# 0 = the game's own, 1 = x1.25, 2 = x1.5, 3 = x2
+# 0 = the game's own, 1 = x1.25, 2 = x1.5, 3 = x2, 4 = x3, 5 = x5
 engine_power=0
 # 1 = axles hold, wheels stay on, the engine does not wear out
 sturdy_vehicle=1
@@ -136,6 +137,9 @@ fast_reverse=0
 catch_slides=0
 # 0 = the car's own, 1 = sport: each gear is held longer, the more throttle the longer
 gearbox=0
+grip=0
+top_speed=0
+max_performance=0
 # 1 = Speed it up (Jason) uses nitrous on straights and to overtake
 partner_nitro=1
 

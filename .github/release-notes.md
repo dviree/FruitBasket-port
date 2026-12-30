@@ -1,6 +1,6 @@
 FruitBasket 0.3.10 for the newer game update (PPSA38500). A changed build, not an official one.
 
-**New:** driving type **Follow** in VI Car and VI Race, and **Gearbox: Sport** in VI Car. Needs VIREE VI v2.0.117.
+**New:** **Race Driver** in VI Race: AutoDrive Race, Aggressive or Speed it up Race. In VI Car: two driving types, **Max Performance**, **Grip**, **Top Speed** and engine power up to x5. Needs VIREE VI v2.0.123. Gearbox, Traction and Stability Control moved to VI Race.
 
 **Do you see only FruitBasket?** Page 1 of the phone has room for two of our icons, the rest are on page 2: press **R1** on the phone's home screen.
 
@@ -15,7 +15,7 @@ VIREE VI has to run too; v2.0.111 or later has everything in them. Remove one in
 
 The apps are **not confirmed on a console yet**. FruitBasket itself is otherwise the same as in port3.
 
-Start `FruitBasket-port.elf` before the game, wait for "FruitBasket v0.3.10-port9 is ready", start the game and open the phone.
+Start `FruitBasket-port.elf` before the game, wait for "FruitBasket v0.3.10-port10 is ready", start the game and open the phone.
 
 **Frame generation:** `install-fgng.elf` adds the FGNG app to the phone and installs [FGNG Community v1.0.0-lsfg4](https://github.com/johnnybarroso/ps5-fgng-gta6-ppsa01547) by johnnybarroso. Start `FruitBasket-port.elf` first. Do not take FGNG from the store: that one is for the older game.
 

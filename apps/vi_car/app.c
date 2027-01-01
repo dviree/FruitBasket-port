@@ -3,7 +3,7 @@
 #include <string.h>
 #include "../viree/viree.h"
 const struct vi_row vi_rows[] = {
-    {VI_CAR, "Driving Type", "autodrive_type", "AutoDrive 2.0|Partner Drive (Speed-up)|Leonida|Race AI (test)", "racing|partner|leonida|rival", "Who drives in Auto Drive. In a race it is always Race AI", "type", 0},
+    {VI_CAR, "Driving Type", "autodrive_type", "AutoDrive 2.0|Partner Drive (Sped-up)|Leonida|Race AI (test)", "racing|partner|leonida|rival", "Who drives in Auto Drive. In a race it is always Race AI", "type", 0},
     {VI_DO, "Drive to Waypoint", "/api/car?c=way", 0, 0, "Set a waypoint on the map first", 0, 0},
     {VI_DO, "Drive Around", "/api/car?c=around", 0, 0, "Drives with no goal", 0, 0},
     {VI_DO, "Flee the Cops", "/api/car?c=flee", 0, 0, "Race AI drives away from the police", 0, 0},
@@ -13,7 +13,7 @@ const struct vi_row vi_rows[] = {
     {VI_CAR, "Traffic Makes Way", "give_way", "Off|Auto Drive|Always", 0, "Not during missions", "way", 0},
     {VI_CAR, "Flash at Cars Ahead", "auto_flash", "Off|Headlights|And indicators", 0, "When the traffic is to make way", "flash", 0},
     {VI_CAR, "Quiet Siren", "quiet_siren", VI_OFFON, "The traffic reacts as to a police car. No sound, no blue lights", "quiet", 0},
-    {VI_CAR, "Cinematic Camera", "cinematic_drive", "The game's own|After Speed 3|At once", 0, "When Partner Drive (Speed-up) drives there", "cine", 0},
+    {VI_CAR, "Cinematic Camera", "cinematic_drive", "The game's own|After Speed 3|At once", 0, "When Partner Drive (Sped-up) drives there", "cine", 0},
     {VI_RACE, "Leonida: Speed", "leonida_speed", "80 km/h|120 km/h|150 km/h|180 km/h|250 km/h|320 km/h|432 km/h", "80|120|150|180|250|320|432", "With driving type Leonida", 0, 0},
     {VI_RACE, "Leonida: Style", "leonida_style", "By the rules|Hurried|As Partner Drive", 0, "With driving type Leonida. Hurried: through red lights", 0, 0},
     {VI_RACE, "Leonida: Nitrous", "leonida_nitro", VI_OFFON, "With driving type Leonida, on straights", 0, 0},

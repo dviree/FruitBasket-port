@@ -37,7 +37,7 @@ static void t_set(const char *key, const char *v) {
     strcpy(p, b);
 }
 static int t_do(char *path, char *body, const char **out) {
-    static const char *const CAR[][2] = {{"type", "autodrive_type"}, {"semi", "semi_auto_drive"}, {"way", "give_way"}, {"flee", "police_evasion"}, {"flash", "auto_flash"},
+    static const char *const CAR[][2] = {{"type", "autodrive_type"}, {"semi", "semi_auto_drive"}, {"way", "give_way"}, {"flash", "auto_flash"},
         {"quiet", "quiet_siren"}, {"cine", "cinematic_drive"}, {"rival", "race_difficulty"}, {"racer", "race_driver"}, {"fair", "fair_races"}};
     static const char *const H[] = {"steady_launch", "steady_corner", "steady_bikes", "steady_rain", "engine_power", "sturdy_vehicle", "tyres_never_burst", "seatbelt", "auto_indicators",
         "brake_for_bends", "traction_control", "stability_control", "brake_strength", "launch_control", "launch_revs", "driving_times", "fast_reverse", "catch_slides", "gearbox", "grip", "top_speed", "max_performance", "grip_offroad", "steering_lock", "slide_grip", "stick_to_ground"};

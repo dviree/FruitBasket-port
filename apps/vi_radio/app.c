@@ -12,7 +12,7 @@ const struct vi_row vi_rows[] = {
     {VI_DO, "Previous Playlist", "/api/radio?c=prevlist", 0, 0, "", 0, 0},
     {VI_RADIO, "Volume", "radio_volume", "0 %|10 %|20 %|30 %|40 %|50 %|60 %|70 %|80 %|90 %|100 %", "0|10|20|30|40|50|60|70|80|90|100", "", "vol", 0},
     {VI_RADIO, "Shuffle", "radio_shuffle", VI_OFFON, "The songs in a random order. The player starts anew", "shuffle", 0},
-    {VI_CFG, "Station on the Radio Wheel", "radio_station", VI_OFFON, "Your music is the station VIREE VI, last on the wheel", 0, 0},
+    {VI_CFG, "Station on the Radio Wheel", "radio_station", VI_OFFON, "Your music is PHonK station, last on the wheel", 0, 0},
     {VI_RADIO, "Plays", "radio_mode", "In a car|Everywhere", "car|always", "Without the station: turn the game's radio off", "mode", 0},
     {VI_CFG, "Radio On", "custom_radio", VI_OFFON, "The player starts 15 seconds after the game", 0, 0},
     {VI_DO, "Restart the Player", "/api/radio?c=start", 0, 0, "After you have added songs: web page, port 4206", 0, 0},
